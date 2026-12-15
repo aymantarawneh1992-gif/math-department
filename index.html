@@ -18,6 +18,20 @@ html[lang=en] body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
 .band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 .num,.fig{font-family:"Readex Pro",sans-serif;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+<style>
+.wsx{padding:0;overflow:hidden;margin-bottom:18px}.wsx:hover{transform:none}
+.wsx .wh{background:linear-gradient(140deg,#7a1f35,var(--deep));color:#fff;padding:18px 20px;position:relative}
+.wsx .wh::after{content:"";position:absolute;inset-inline:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--cor),transparent)}
+.wsx .wh h3{font-size:clamp(19px,2.4vw,24px);color:#fff}.wsx .wh h3 .alt{color:#e3c690}
+.wsx .wh .pill{background:rgba(227,198,144,.2);color:#f6e3bd;margin:0 0 8px}
+.wsx .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.wsx .meta>span{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:3px 12px;color:#f6e8eb}
+.wsx .meta>span>svg{width:16px;height:16px;fill:none;stroke:#e3c690;stroke-width:2}
+.wsx .wb{padding:16px 20px 20px}.wsx h4{font:700 16px "Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--b);margin:16px 0 8px;display:flex;align-items:center;gap:8px}.wsx h4::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--cor);transform:rotate(45deg)}
+.wsx ol,.wsx ul{margin:0;padding-inline-start:22px}.wsx li{margin:4px 0}
+.rtab{width:100%;border-collapse:collapse;font-size:14.5px}.rtab th{background:var(--soft);color:var(--b);text-align:start;padding:8px 10px;border-bottom:2px solid var(--cor)}.rtab td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}.rtab td:first-child{font:700 14px "Readex Pro";color:var(--corb);width:28px}
+.rwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.wgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px}.wgal a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line)}.wgal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .3s}.wgal a:hover img{transform:scale(1.05)}
+.wdl{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.wdl a{text-decoration:none}.wdl .dbtn.alt2{background:var(--cor);color:var(--deep)}
 </style>
 </head>
 <body>
@@ -662,10 +676,22 @@ async function loadTerms(){const sel=document.getElementById('termSel');let T={c
  TERM=(T.terms.find(x=>x.id==saved)||T.terms.find(x=>x.id==T.current)||T.terms[0]||{id:''}).id;
  sel.innerHTML=T.terms.map(x=>`<option value="${esc(x.id)}">${esc(root.lang=='ar'?x.ar:x.en)}</option>`).join('');sel.value=TERM;
  sel.onchange=()=>{TERM=sel.value;try{localStorage.setItem('math-term',TERM)}catch(e){};applyTerm()};window.__TERMS=T;applyTerm()}
+let WSREC=null;async function wsRecords(){if(WSREC)return WSREC;try{WSREC=((await (await fetch('workshops/index.json',{cache:'no-store'})).json()).items||[]).sort((a,b)=>b.date.localeCompare(a.date))}catch(e){WSREC=[]}return WSREC}
+function wsCard(r,tl){const m=(i,a,e)=>`<span>${ic(i)}${B(a,e)}</span>`;
+ return `<article class="card wsx" id="ws-${esc(r.id)}"><div class="wh"><span class="pill">${tl(r.term)} · <bdi dir="ltr">${esc(r.date)}</bdi></span><h3>${B2(r.title[0],r.title[1])}</h3><div class="meta">${m('cal',r.when[0],r.when[1])}${m('usercheck',r.presenter[0],r.presenter[1])}${m('grp',r.attendance[0],r.attendance[1])}${m('board',r.type[0],r.type[1])}</div></div>
+ <div class="wb"><h4>${B('أهداف الورشة','Objectives')}</h4>${UL(r.objectives[0],r.objectives[1])}
+ <h4>${B('محاور الورشة','Content covered')}</h4>${UL(r.topics[0],r.topics[1],'ol')}
+ <h4>${B('التوصيات والمهام','Recommendations & actions')}</h4><div class="rwrap"><table class="rtab"><thead><tr><th>#</th><th>${B('التوصية / المهمة','Recommendation / task')}</th><th>${B('المسؤول','Owner')}</th><th>${B('الموعد','When')}</th></tr></thead><tbody>${r.recs.map((x,i)=>`<tr><td>${i+1}</td><td>${B(x[0][0],x[0][1])}</td><td>${B(x[1][0],x[1][1])}</td><td>${B(x[2][0],x[2][1])}</td></tr>`).join('')}</tbody></table></div>
+ <h4>${B('صور من الورشة','Workshop photos')}</h4><div class="wgal">${r.photos.map((p,i)=>`<a href="${esc(p)}" target="_blank" rel="noopener"><img src="${esc(p)}" loading="lazy" alt="${esc(r.title[1])} ${i+1}"></a>`).join('')}</div>
+ <p class="note">${B(r.note[0],r.note[1])}</p>
+ <div class="wdl"><a class="dbtn" href="${esc(r.files.pdf)}" download>${ic('doc')}${B('تحميل المحضر PDF','Download minutes (PDF)')}</a><a class="dbtn alt2" href="${esc(r.files.docx)}" download>${ic('doc')}${B('تحميل المحضر Word','Download minutes (Word)')}</a></div></div></article>`}
 async function applyTerm(){let P={};try{P=await (await fetch(`data/${TERM}/public.json`,{cache:'no-store'})).json()}catch(e){}
  MT=P.meetings||[];WS=P.workshops||[];
  const mb=document.getElementById('mtBox');if(mb)mb.innerHTML=MT.length?`<div class="tl">${MT.map((m,i)=>`<div class='mt'><i>${i+1}</i><div class="card"><h3>${B2(esc(m[0]),esc(m[1]))}</h3>${UL(m[2].map(esc),m[3].map(esc),'ol')}${m[4]?`<p class="note">${B(esc(m[4][0]),esc(m[4][1]))}</p>`:''}</div></div>`).join('')}</div>`:EMPTY('clip','لا محاور اجتماعات مسجّلة لهذا الفصل بعد.','No meeting topics recorded for this term yet.');
- const wb=document.getElementById('wsBox');if(wb)wb.innerHTML=WS.length?`<div class="grid">${WS.map(w=>card('board',esc(w[0]),esc(w[1]),w[2].map(esc),w[3].map(esc),esc(w[4]||''))).join('')}</div>`:EMPTY('board','لا ورش مسجّلة لهذا الفصل بعد.','No workshops recorded for this term yet.');
+ const REC=await wsRecords();const tl=id=>{const t=(window.__TERMS.terms||[]).find(y=>y.id==id);return t?B(esc(t.ar),esc(t.en)):''};
+ const mtr=REC.filter(r=>r.meeting);
+ if(mb&&mtr.length)mb.innerHTML=(MT.length?mb.innerHTML+`<h3 class="h3x">${B2('سجل اجتماعات العام','This year’s meetings')}</h3>`:'')+`<div class="tl">${mtr.map((r,i)=>`<div class='mt'><i>${i+1}</i><div class="card"><span class="pill" style="margin:0 0 6px">${tl(r.term)} · <bdi dir="ltr">${esc(r.date)}</bdi></span><h3>${B2(r.title[0],r.title[1])}</h3><p class="note" style="margin-top:4px">${B(r.type[0]+' · '+r.presenter[0],r.type[1]+' · '+r.presenter[1])}</p>${UL(r.recs.map(x=>x[0][0]),r.recs.map(x=>x[0][1]),'ol')}<a class="dbtn" style="margin-top:10px;text-decoration:none" href="#workshops">${B('تفاصيل الورشة والمحضر','Workshop details & minutes')}</a></div></div>`).join('')}</div>`;
+ const wb=document.getElementById('wsBox');if(wb)wb.innerHTML=(WS.length?`<div class="grid">${WS.map(w=>card('board',esc(w[0]),esc(w[1]),w[2].map(esc),w[3].map(esc),esc(w[4]||''))).join('')}</div>`:(REC.length?'':EMPTY('board','لا ورش مسجّلة لهذا الفصل بعد.','No workshops recorded for this term yet.')))+REC.map(r=>wsCard(r,tl)).join('');
  document.querySelectorAll('.termname').forEach(x=>{const t=window.__TERMS.terms.find(y=>y.id==TERM);x.textContent=t?(root.lang=='ar'?t.ar:t.en):''});
  if(document.getElementById('progress').classList.contains('show'))renderProgress()}
 /* router */

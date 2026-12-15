@@ -1,0 +1,148 @@
+{
+ "items": [
+  {
+   "id": "2026-12-14",
+   "term": "2026-27-T1",
+   "date": "2026-12-14",
+   "kind": "workshop",
+   "meeting": true,
+   "title": [
+    "توثيق البيانات وأعمال الطلبة",
+    "Documenting Data & Student Work"
+   ],
+   "when": [
+    "الاثنين 14 ديسمبر 2026 · أسبوع التدريب الثالث للكادر · 11:00–12:00",
+    "Monday 14 December 2026 · staff training week 3 · 11:00–12:00"
+   ],
+   "type": [
+    "ورشة تدريبية ضمن اجتماع القسم الأسبوعي",
+    "Training workshop within the weekly department meeting"
+   ],
+   "presenter": [
+    "أ. مدحت سيد",
+    "Mr. Medhat Sayed"
+   ],
+   "attendance": [
+    "9 معلمين · جميع معلمي القسم",
+    "9 teachers · the whole department"
+   ],
+   "objectives": [
+    [
+     "توحيد طريقة حفظ أدلة عمل المعلم وأعمال الطلبة على ون درايف القسم للفصل الدراسي الثاني.",
+     "اعتماد قاعدة تسمية موحّدة للملفات تسهّل الرجوع إليها ورصدها أسبوعياً.",
+     "التأكيد على المواطنة الرقمية وحماية بيانات الطلبة عند التوثيق.",
+     "تجهيز الأدلة بما يخدم متطلبات إدارة التقييم والجودة (ارتقاء)."
+    ],
+    [
+     "Standardise how teacher evidence and student work are saved on the department OneDrive for Term 2.",
+     "Adopt one file-naming rule so files are easy to find and to monitor weekly.",
+     "Reinforce digital citizenship and student-data protection when documenting.",
+     "Prepare evidence that meets the Irtiqaa (assessment & quality) requirements."
+    ]
+   ],
+   "topics": [
+    [
+     "<b>الهيكل الموحّد لملفات القسم:</b> Math Dept – Evidence 2026-27 › اسم المعلم › الشعبة (مثل 10G3) › Term 2 › المجلدات الفرعية: Worksheets · Assessment Exams &amp; Tasks · Exit Tickets &amp; Quizzes · Work Samples (High / Mid / Low) · Support Plans.",
+     "<b>قاعدة تسمية الملفات:</b> الصف_الدرس_النوع_التاريخ، مثال: <bdi dir=\"ltr\">10G3_Quadratics_Worksheet_2026-12-14</bdi>.",
+     "<b>عيّنات أعمال الطلبة:</b> ثلاث عيّنات لكل نشاط تمثّل المستويات (مرتفع / متوسط / منخفض) مع ربطها بخطط الدعم للطلبة الذين يحتاجونها.",
+     "<b>المواطنة الرقمية:</b> حفظ بيانات الطلبة على حسابات الوزارة فقط، وعدم مشاركتها خارج القسم."
+    ],
+    [
+     "<b>Unified folder structure:</b> Math Dept – Evidence 2026-27 › teacher › section (e.g. 10G3) › Term 2 › subfolders: Worksheets · Assessment Exams &amp; Tasks · Exit Tickets &amp; Quizzes · Work Samples (High / Mid / Low) · Support Plans.",
+     "<b>File naming:</b> Class_Lesson_Type_Date, e.g. <bdi dir=\"ltr\">10G3_Quadratics_Worksheet_2026-12-14</bdi>.",
+     "<b>Student work samples:</b> three samples per activity showing the levels (high / mid / low), linked to support plans for students who need them.",
+     "<b>Digital citizenship:</b> keep student data on MoE accounts only and never share it outside the department."
+    ]
+   ],
+   "recs": [
+    [
+     [
+      "بناء الهيكل الموحّد داخل مجلد كل معلم على ون درايف القسم لكل شعبة يدرّسها.",
+      "Build the unified structure inside each teacher’s folder on the department OneDrive, for every section taught."
+     ],
+     [
+      "جميع المعلمين",
+      "All teachers"
+     ],
+     [
+      "قبل بداية الفصل الثاني (4 يناير 2027)",
+      "Before Term 2 starts (4 January 2027)"
+     ]
+    ],
+    [
+     [
+      "تسمية كل ملف جديد وفق القاعدة الموحّدة.",
+      "Name every new file with the unified rule."
+     ],
+     [
+      "جميع المعلمين",
+      "All teachers"
+     ],
+     [
+      "مستمر",
+      "Ongoing"
+     ]
+    ],
+    [
+     [
+      "رفع أدلة الأسبوع (أوراق العمل، الاختبارات القصيرة، العيّنات، خطط الدعم) أولاً بأول.",
+      "Upload each week’s evidence (worksheets, quizzes, samples, support plans) as you go."
+     ],
+     [
+      "جميع المعلمين",
+      "All teachers"
+     ],
+     [
+      "أسبوعياً",
+      "Weekly"
+     ]
+    ],
+    [
+     [
+      "متابعة الإنجاز عبر أداة رصد إنجاز القسم وإرسال ملخص أسبوعي.",
+      "Track completion with the department tracker and send a weekly summary."
+     ],
+     [
+      "القسم",
+      "Department"
+     ],
+     [
+      "كل خميس من 7 يناير 2027",
+      "Every Thursday from 7 January 2027"
+     ]
+    ],
+    [
+     [
+      "الالتزام بحفظ بيانات الطلبة على حسابات الوزارة فقط.",
+      "Keep student data on MoE accounts only."
+     ],
+     [
+      "جميع المعلمين",
+      "All teachers"
+     ],
+     [
+      "مستمر",
+      "Ongoing"
+     ]
+    ]
+   ],
+   "photos": [
+    "workshops/2026-12-14/photo-1.jpg",
+    "workshops/2026-12-14/photo-2.jpg",
+    "workshops/2026-12-14/photo-3.jpg",
+    "workshops/2026-12-14/photo-4.jpg",
+    "workshops/2026-12-14/photo-5.jpg",
+    "workshops/2026-12-14/photo-6.jpg",
+    "workshops/2026-12-14/photo-7.jpg"
+   ],
+   "files": {
+    "pdf": "workshops/2026-12-14/minutes-2026-12-14.pdf",
+    "docx": "workshops/2026-12-14/minutes-2026-12-14.docx"
+   },
+   "note": [
+    "الوجوه مموّهة في الصور، وكشف التوقيعات الأصلي محفوظ لدى القسم ولا يُنشر.",
+    "Faces are blurred in the photos; the original signed sheet is kept by the department and not published."
+   ]
+  }
+ ]
+}
