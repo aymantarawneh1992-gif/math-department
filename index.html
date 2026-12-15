@@ -8,11 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081226);--ink:light-dark(#0f1c33,#e8eefb);--mut:light-dark(#53627c,#9fb0cf);--b:light-dark(#1d4e89,#5b93e0);--bd:light-dark(#0f2f5c,#cfe0fb);--deep:#0a1f45;--cor:#ff6b4a;--corb:light-dark(#d9482a,#ff8a6e);--soft:light-dark(#f1f5fc,#0e1c38);--line:light-dark(#dbe3f1,#1f335a);--card:light-dark(#ffffff,#0c1832);--c1:light-dark(#1d4e89,#6aa0ea);--c2:light-dark(#0e7c86,#4fc3cc);--c3:light-dark(#b8640c,#f0a44c);--c4:light-dark(#c2402a,#ff8a6e);--c5:light-dark(#5b45b0,#a996f2);--c6:light-dark(#2f7d32,#7cc97f)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170609);--ink:light-dark(#2a1418,#fbeef0);--mut:light-dark(#6b5559,#cfaeb5);--b:light-dark(#7a1f35,#e08a9e);--bd:light-dark(#4f0f22,#f6d5dd);--deep:#3b0a17;--cor:#c9a45c;--corb:light-dark(#9a7543,#dcb67c);--soft:light-dark(#faf4f1,#241014);--line:light-dark(#ecdcd6,#4a2a30);--card:light-dark(#ffffff,#1d0b0f);--c1:light-dark(#7a1f35,#e08a9e);--c2:light-dark(#0e7c86,#4fc3cc);--c3:light-dark(#9a7543,#dcb67c);--c4:light-dark(#b23f2b,#ee7c63);--c5:light-dark(#5b45b0,#a996f2);--c6:light-dark(#2f7d32,#7cc97f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif;line-height:1.3;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.25;margin:0;text-wrap:balance}
 html[lang=ar] .en,html[lang=en] .ar{display:none!important}
 html[lang=en] body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
 .band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
@@ -26,19 +26,20 @@ html[lang=en] body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
 .top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--deep) 94%,transparent);backdrop-filter:blur(10px);color:#fff}
 .top .in{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px)}
 .brand{display:flex;align-items:center;gap:10px;flex:1;font-weight:700;color:inherit;text-decoration:none}
-.brand i{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--cor),#ffb199);display:grid;place-items:center;font:700 20px "Readex Pro";font-style:normal;color:#fff}
+.brand i{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--cor),#e3c690);display:grid;place-items:center;font:700 20px "Readex Pro";font-style:normal;color:#fff}
 .brand small{display:block;font-weight:500;font-size:13px;opacity:.75;line-height:1.2}
 @media(max-width:480px){.brand small{display:none}.brand{font-size:14px}}
 .seg{display:inline-flex;padding:3px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);direction:ltr}
-.seg button{font:600 14px "IBM Plex Sans Arabic",sans-serif;min-height:40px;padding:0 16px;border-radius:99px;border:0;background:transparent;color:#e1eafb;cursor:pointer}
+.seg button{font:600 14px "IBM Plex Sans Arabic",sans-serif;min-height:40px;padding:0 16px;border-radius:99px;border:0;background:transparent;color:#f6e8eb;cursor:pointer}
 .seg button[aria-pressed=true]{background:#fff;color:var(--deep)}
-.term{display:flex;align-items:center;gap:6px;font-size:13px;color:#d4e1f7}
+.term{display:flex;align-items:center;gap:6px;font-size:13px;color:#f1dfe3}
+@media (max-width:640px){.top .in{flex-wrap:wrap;row-gap:8px}.top .in .term{order:5;flex:1 1 100%}.top .in .term select{flex:1}}
 .term select{font:600 14px "IBM Plex Sans Arabic",sans-serif;min-height:40px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;padding:0 12px}
-.term select option{color:#0f1c33}
+.term select option{color:#2a1418}
 @media(max-width:560px){.term>span{display:none}}
 .nav{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px) 8px;scrollbar-width:none}
-.nav a{flex:none;color:#d4e1f7;text-decoration:none;font-size:14px;padding:5px 12px;border-radius:99px}
-.nav a:hover,.nav a.on{background:rgba(255,107,74,.25);color:#fff}
+.nav a{flex:none;color:#f1dfe3;text-decoration:none;font-size:14px;padding:5px 12px;border-radius:99px}
+.nav a:hover,.nav a.on{background:rgba(201,164,92,.22);color:#fff}
 :focus-visible{outline:3px solid var(--cor);outline-offset:2px}
 </style>
 <header class="top">
@@ -51,17 +52,17 @@ html[lang=en] body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
 </header>
 
 <style>
-.hero{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M40 0H0V40' fill='none' stroke='%23ffffff' stroke-opacity='.06'/%3E%3C/svg%3E"),radial-gradient(900px 520px at 12% 0%,#2a64b8 0%,transparent 60%),radial-gradient(700px 400px at 100% 100%,rgba(255,107,74,.28),transparent 60%),linear-gradient(160deg,#123a78,var(--deep) 70%);color:#fff;position:relative;overflow:hidden;padding-block:clamp(44px,6vw,90px)}
+.hero{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M40 0H0V40' fill='none' stroke='%23ffffff' stroke-opacity='.06'/%3E%3C/svg%3E"),radial-gradient(900px 520px at 12% 0%,#8a2a44 0%,transparent 60%),radial-gradient(700px 400px at 100% 100%,rgba(201,164,92,.16),transparent 60%),linear-gradient(160deg,#5e1428,var(--deep) 70%);color:#fff;position:relative;overflow:hidden;padding-block:clamp(44px,6vw,90px)}
 .hero::after{content:"";position:absolute;inset-inline:0;bottom:0;height:4px;background:linear-gradient(90deg,transparent,var(--cor),transparent)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:30px;align-items:center}
 .hero h1{font-size:clamp(32px,4.8vw,54px);line-height:1.2}
-.hero h1 b{color:#ffb199;font-weight:800}
-.hero p{font-size:17px;color:#d3e0f6;max-width:58ch;margin:16px 0 0}
+.hero h1 b{color:#e3c690;font-weight:800}
+.hero p{font-size:17px;color:#f0dde1;max-width:58ch;margin:16px 0 0}
 .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
 .kp div{border:1px solid rgba(255,255,255,.16);background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border-radius:16px;padding:12px 14px}
-.kp b{display:block;font:700 clamp(26px,3.2vw,36px)/1.1 "Readex Pro";color:#ffb199;white-space:nowrap;direction:ltr;text-align:start}
+.kp b{display:block;font:700 clamp(26px,3.2vw,36px)/1.1 "Readex Pro";color:#e3c690;white-space:nowrap;direction:ltr;text-align:start}
 html[lang=ar] .kp b{text-align:right}
-.kp span{font-size:13.5px;color:#d3e0f6}
+.kp span{font-size:13.5px;color:#f0dde1}
 .uc{width:100%;max-width:520px;justify-self:center}
 .uc text{font-family:"Readex Pro",sans-serif}
 .rot{animation:rot 8s linear infinite;transform-origin:150px 170px}
@@ -90,7 +91,7 @@ html[lang=ar] .kp b{text-align:right}
  </div>
  <svg class="uc" viewBox="0 0 520 340" aria-hidden="true">
   <defs>
-   <radialGradient id="hg"><stop offset="0" stop-color="rgba(255,177,153,.35)"/><stop offset="1" stop-color="rgba(255,177,153,0)"/></radialGradient>
+   <radialGradient id="hg"><stop offset="0" stop-color="rgba(227,198,144,.35)"/><stop offset="1" stop-color="rgba(227,198,144,0)"/></radialGradient>
    <clipPath id="wclip"><rect x="270" y="40" width="240" height="260"/></clipPath>
   </defs>
   <circle cx="150" cy="170" r="150" fill="url(#hg)"/>
@@ -98,19 +99,19 @@ html[lang=ar] .kp b{text-align:right}
   <circle cx="150" cy="170" r="100" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.55)" stroke-width="1.6"/>
   <g stroke="rgba(255,255,255,.25)" stroke-dasharray="3 5"><circle cx="150" cy="170" r="50" fill="none"/></g>
   <g class="rot">
-   <path d="M150 170H250" stroke="#ffb199" stroke-width="3" stroke-linecap="round"/>
+   <path d="M150 170H250" stroke="#e3c690" stroke-width="3" stroke-linecap="round"/>
    <path d="M250 170V170" stroke="#fff"/>
-   <circle cx="250" cy="170" r="9" fill="#ff6b4a" stroke="#fff" stroke-width="2.5"/>
+   <circle cx="250" cy="170" r="9" fill="#c9a45c" stroke="#fff" stroke-width="2.5"/>
   </g>
   <circle cx="150" cy="170" r="5" fill="#fff"/>
   <text x="160" y="160" fill="#fff" font-size="15" opacity=".85">θ</text>
-  <g clip-path="url(#wclip)"><g class="wave"><path d="M270 170 Q301.4 70 332.8 170 T395.6 170 T458.4 170 T521.2 170 T584 170 T646.8 170 T709.6 170 T772.4 170" fill="none" stroke="#ff6b4a" stroke-width="3.5"/></g></g>
+  <g clip-path="url(#wclip)"><g class="wave"><path d="M270 170 Q301.4 70 332.8 170 T395.6 170 T458.4 170 T521.2 170 T584 170 T646.8 170 T709.6 170 T772.4 170" fill="none" stroke="#c9a45c" stroke-width="3.5"/></g></g>
   <path d="M270 170H510" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/>
   <text x="430" y="70" fill="#fff" font-size="20" direction="ltr">y = sin θ</text>
   <path class="drawc" d="M30 310 C120 300 200 250 260 200 S420 60 505 40" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2" stroke-dasharray="900"/>
-  <g class="fl1"><circle cx="58" cy="58" r="26" fill="#fff"/><text x="58" y="67" text-anchor="middle" font-size="24" font-weight="700" fill="#0a1f45">π</text></g>
-  <g class="fl2"><circle cx="300" cy="290" r="24" fill="#ffb199"/><text x="300" y="298" text-anchor="middle" font-size="22" font-weight="700" fill="#0a1f45">∑</text></g>
-  <g class="fl3"><circle cx="478" cy="250" r="22" fill="#fff"/><text x="478" y="258" text-anchor="middle" font-size="20" font-weight="700" fill="#0a1f45">√x</text></g>
+  <g class="fl1"><circle cx="58" cy="58" r="26" fill="#fff"/><text x="58" y="67" text-anchor="middle" font-size="24" font-weight="700" fill="#3b0a17">π</text></g>
+  <g class="fl2"><circle cx="300" cy="290" r="24" fill="#e3c690"/><text x="300" y="298" text-anchor="middle" font-size="22" font-weight="700" fill="#3b0a17">∑</text></g>
+  <g class="fl3"><circle cx="478" cy="250" r="22" fill="#fff"/><text x="478" y="258" text-anchor="middle" font-size="20" font-weight="700" fill="#3b0a17" direction="ltr" unicode-bidi="bidi-override">√x</text></g>
   <text x="20" y="200" fill="rgba(255,255,255,.75)" font-size="13" direction="ltr">cos θ</text>
  </svg>
 </div></section>
@@ -152,8 +153,8 @@ html[lang=ar] .kp b{text-align:right}
 .cn>span{width:clamp(50px,13vw,66px);aspect-ratio:1;border-radius:50%;background:var(--cc);color:#fff;display:grid;place-items:center;font-size:clamp(24px,3vw,30px);box-shadow:0 0 0 6px var(--bg),0 12px 24px -10px var(--cc);transition:transform .2s}
 .cn:hover>span{transform:scale(1.08)}
 .cn b{font-weight:600}
-.cc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34%;aspect-ratio:1;border-radius:50%;background:linear-gradient(160deg,#1d4e89,#0a1f45);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:8px;font-size:13.5px;line-height:1.3}
-.cc .ico{font-size:30px;color:#ffb199}
+.cc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34%;aspect-ratio:1;border-radius:50%;background:linear-gradient(160deg,#7a1f35,#3b0a17);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:8px;font-size:13.5px;line-height:1.3}
+.cc .ico{font-size:30px;color:#e3c690}
 @media(max-width:860px){.hxg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.cons{grid-template-columns:repeat(2,minmax(0,1fr))}.cn{font-size:12px}.cc{font-size:12px}}
 </style>
@@ -168,13 +169,13 @@ body.view main{min-height:70vh}
 .crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;font-size:14px;color:var(--mut)}
 .crumb a{color:var(--b);text-decoration:none;font-weight:600;padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--b) 9%,transparent)}
 .crumb b{color:var(--ink)}
-.ban{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:8px 20px;border-radius:26px;padding:clamp(20px,3.2vw,36px);margin-bottom:24px;color:#fff;background:radial-gradient(520px 260px at 85% 10%,rgba(255,255,255,.17),transparent 60%),linear-gradient(135deg,var(--bc),color-mix(in srgb,var(--bc) 35%,#0a1f45));box-shadow:0 24px 50px -32px var(--bc)}
-.ban::after{content:'';position:absolute;inset-inline:0;bottom:0;height:4px;background:linear-gradient(90deg,transparent,#ffb199,transparent)}
+.ban{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:8px 20px;border-radius:26px;padding:clamp(20px,3.2vw,36px);margin-bottom:24px;color:#fff;background:radial-gradient(520px 260px at 85% 10%,rgba(255,255,255,.17),transparent 60%),linear-gradient(135deg,#6a1a2f,#3b0a17 75%);box-shadow:inset -6px 0 0 var(--bc),0 24px 50px -32px #3b0a17;border-bottom:3px solid #c9a45c}
+.ban::after{content:'';position:absolute;inset-inline:0;bottom:0;height:4px;background:linear-gradient(90deg,transparent,#e3c690,transparent)}
 .bsym{width:64px;height:64px;border-radius:16px;background:#fff;color:var(--bc);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 26px/1 "Readex Pro",sans-serif;margin-bottom:14px;box-shadow:0 8px 20px -8px rgba(0,0,0,.45);direction:ltr}
 .bsym small{font-size:10px;margin-top:3px;opacity:.7}
 .ban h2{font-size:clamp(26px,3.4vw,40px);color:#fff}
 .alt{display:block;font-style:normal;font-weight:500;font-size:.62em;color:var(--mut);margin-top:4px}
-.ban .alt{font-size:.5em;color:#ffd5c8;margin-top:6px}
+.ban .alt{font-size:.5em;color:#ecdcb9;margin-top:6px}
 .ban p{margin:12px 0 0;color:rgba(255,255,255,.93);font-size:16.5px;max-width:62ch}
 .bart{width:100%;max-height:240px;display:block}
 .flo{animation:fl 6s ease-in-out infinite}
@@ -182,8 +183,8 @@ body.view main{min-height:70vh}
 .lead{color:var(--mut);max-width:75ch;margin:2px 0 22px;font-size:16.5px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
 .xg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-bottom:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 1px 2px rgba(10,31,69,.05),0 8px 24px -18px rgba(10,31,69,.35);transition:transform .2s,box-shadow .2s}
-.grid .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(10,31,69,.5)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 1px 2px rgba(59,10,23,.05),0 8px 24px -18px rgba(59,10,23,.35);transition:transform .2s,box-shadow .2s}
+.grid .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(59,10,23,.5)}
 .card h3{font-size:17px;color:var(--bd);margin-bottom:6px}
 .card h3 .alt{font-size:.72em;color:var(--c,var(--b))}
 .card p{margin:0;font-size:15px}
@@ -213,14 +214,14 @@ tr:last-child td{border-bottom:0}
 <style>
 .pgk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .pgk div{border-radius:18px;padding:16px;background:var(--card);border:1px solid var(--line)}
-.pgk div.hl{background:linear-gradient(160deg,#1d4e89,var(--deep));color:#fff;border:0}
+.pgk div.hl{background:linear-gradient(160deg,#7a1f35,var(--deep));color:#fff;border:0}
 .pgk b{display:block;font:700 clamp(26px,3vw,36px)/1.1 "Readex Pro";color:var(--b)}
-.pgk .hl b{color:#ffb199}
-.pgk span{font-size:13.5px;color:var(--mut)}.pgk .hl span{color:#d3e0f6}
+.pgk .hl b{color:#e3c690}
+.pgk span{font-size:13.5px;color:var(--mut)}.pgk .hl span{color:#f0dde1}
 @media(max-width:800px){.pgk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rg2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
 .tr2{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;cursor:pointer;text-align:start;font:inherit;color:inherit;width:100%;transition:transform .2s,box-shadow .2s}
-.tr2:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(10,31,69,.5)}
+.tr2:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(59,10,23,.5)}
 .tr2.sel{outline:3px solid var(--cor)}
 .tr2 svg{width:72px;height:72px;flex:none}
 .tr2 b{display:block;direction:ltr;text-align:start;font-size:14.5px}
@@ -249,7 +250,7 @@ tr:last-child td{border-bottom:0}
 .sbtn{min-height:42px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
 .sbtn.pri{background:var(--b);border-color:var(--b);color:#fff}
 .hits button{display:block;width:100%;text-align:start;margin-top:6px}
-.login{max-width:460px;margin:0 auto;text-align:start}.login .lk2{width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,#1d4e89,#0a1f45);color:#ffb199;display:grid;place-items:center;font-size:30px;margin-bottom:10px}
+.login{max-width:460px;margin:0 auto;text-align:start}.login .lk2{width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,#7a1f35,#3b0a17);color:#e3c690;display:grid;place-items:center;font-size:30px;margin-bottom:10px}
 .login label{display:block;font-weight:600;margin:12px 0 4px}.login select,.login input{width:100%;font:16px "IBM Plex Sans Arabic",sans-serif;min-height:46px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .gal2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}.gal2 figure{margin:0;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}.gal2 img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.gal2 .noimg{aspect-ratio:4/3;display:grid;place-items:center;font-size:44px;color:var(--mut);background:var(--soft)}.gal2 figcaption{padding:10px 12px;font-size:13.5px;display:grid;gap:2px}.gal2 figcaption span{color:var(--mut)}.gal2 a{color:var(--b);font-weight:600;text-decoration:none}
 .demo{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 12px;border-radius:99px;background:#fff4d6;color:#8a5a00;margin-bottom:10px}
@@ -294,7 +295,7 @@ tr:last-child td{border-bottom:0}
 .pr .ico{font-size:28px}.pr b{display:block;font-size:16px}.pr small{display:block;font-size:13px;opacity:.92}
 .sup{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;margin-bottom:8px}
 .enr{border-radius:18px;background:linear-gradient(160deg,#5b45b0,#2b1f6e);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px;gap:6px}
-.enr .ico{font-size:42px;color:#ffd5c8}.enr b{font-size:18px}.enr small{font-size:13.5px;opacity:.92}
+.enr .ico{font-size:42px;color:#ecdcb9}.enr b{font-size:18px}.enr small{font-size:13.5px;opacity:.92}
 @media(max-width:700px){.sup{grid-template-columns:minmax(0,1fr)}}
 .wsr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,1.8fr);gap:8px;margin-top:12px}
 .wsr div{border-radius:12px;background:var(--wc);color:#fff;padding:12px 6px;text-align:center;min-height:96px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;font-size:13px;font-weight:600;line-height:1.3}
@@ -318,7 +319,7 @@ tr:last-child td{border-bottom:0}
 .tc .chips span{font:600 12px "Readex Pro";padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac)}
 .gb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;height:220px;padding:10px 6px 0;border-bottom:2px solid var(--line)}
 .gb div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
-.gb i{display:block;width:min(70%,90px);border-radius:12px 12px 0 0;background:linear-gradient(var(--gc),color-mix(in srgb,var(--gc) 60%,#0a1f45));height:0;transition:height 1s cubic-bezier(.2,.7,.2,1)}
+.gb i{display:block;width:min(70%,90px);border-radius:12px 12px 0 0;background:linear-gradient(var(--gc),color-mix(in srgb,var(--gc) 60%,#3b0a17));height:0;transition:height 1s cubic-bezier(.2,.7,.2,1)}
 .gb b{font:700 22px "Readex Pro";color:var(--gc)}
 .gbl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;text-align:center;font-weight:600;font-size:14px;margin-top:8px}
 .tl{position:relative;display:grid;gap:14px}
@@ -332,7 +333,7 @@ tr:last-child td{border-bottom:0}
 .ck{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:22px;align-items:start}
 .ck label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--card);cursor:pointer;min-height:44px}
 .ck input{width:20px;height:20px;accent-color:var(--b);flex:none;margin-top:4px}
-.meter{position:sticky;top:130px;text-align:center;border-radius:20px;padding:22px;background:linear-gradient(160deg,#1d4e89,var(--deep));color:#fff}
+.meter{position:sticky;top:130px;text-align:center;border-radius:20px;padding:22px;background:linear-gradient(160deg,#7a1f35,var(--deep));color:#fff}
 .meter svg{width:150px;height:150px;display:block;margin:0 auto}
 .meter button{margin-top:12px;font:600 14px "IBM Plex Sans Arabic",sans-serif;min-height:42px;padding:0 18px;border-radius:99px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer}
 @media(max-width:760px){.ck{grid-template-columns:minmax(0,1fr)}.meter{position:static;order:-1}}
@@ -340,7 +341,7 @@ tr:last-child td{border-bottom:0}
 .chip{font:600 14px "IBM Plex Sans Arabic",sans-serif;min-height:42px;padding:0 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .chip.on{background:var(--b);border-color:var(--b);color:#fff}
 .dlg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:12px}
-.dl{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 8px 24px -20px rgba(10,31,69,.4)}
+.dl{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 8px 24px -20px rgba(59,10,23,.4)}
 .ft{width:52px;height:62px;border-radius:8px 16px 8px 8px;background:var(--fc);color:#fff;display:grid;place-items:center;font:700 16px "Readex Pro";position:relative}
 .ft::after{content:"";position:absolute;top:0;inset-inline-end:0;width:14px;height:14px;background:linear-gradient(225deg,var(--card) 50%,rgba(255,255,255,.35) 50%);border-radius:0 16px 0 4px}
 .dt h3{font-size:16px;color:var(--bd);margin:0}
@@ -352,7 +353,7 @@ tr:last-child td{border-bottom:0}
 .sev div{border-radius:16px;padding:14px;color:#fff;background:var(--sc)}
 .sev b{display:block;font:700 28px/1 "Readex Pro"}
 @media(max-width:700px){.sev{grid-template-columns:repeat(2,minmax(0,1fr))}}
-footer{background:var(--deep);color:#d4e1f7;font-size:14.5px}
+footer{background:var(--deep);color:#f1dfe3;font-size:14.5px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center}
 footer b{font-family:"Noto Kufi Arabic";color:#fff;font-size:16px}
 </style>
@@ -370,7 +371,7 @@ const B=(a,e)=>`<span class="ar">${a}</span><span class="en">${e}</span>`;
 const B2=(a,e)=>`<span class="ar">${a}<i class="alt" dir="ltr">${e}</i></span><span class="en">${e}<i class="alt" dir="rtl">${a}</i></span>`;
 const UL=(a,e,t='ul')=>`<${t} class="ar">${a.map(x=>`<li>${x}</li>`).join('')}</${t}><${t} class="en">${e.map(x=>`<li>${x}</li>`).join('')}</${t}>`;
 const CAT={plan:['--c1','التخطيط والتدريس','Planning & teaching'],lead:['--c2','القيادة والتطوير','Leadership & growth'],assess:['--c3','التقييم والبيانات','Assessment & data'],support:['--c4','دعم الطلاب','Student support'],quality:['--c5','الجودة والتوثيق','Quality & evidence'],init:['--c6','المبادرات والبيئة','Initiatives & environment']};
-const BC={plan:'#1d4e89',lead:'#0e7c86',assess:'#b8640c',support:'#c2402a',quality:'#5b45b0',init:'#2f7d32'};
+const BC={plan:'#7a1f35',lead:'#0e7c86',assess:'#b8640c',support:'#c2402a',quality:'#5b45b0',init:'#2f7d32'};
 const ICO={target:"<circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='5'/><circle cx='12' cy='12' r='1.5'/>",grp:"<circle cx='12' cy='7' r='3'/><circle cx='5' cy='10' r='2.3'/><circle cx='19' cy='10' r='2.3'/><path d='M7 20c0-3 2.2-5.5 5-5.5s5 2.5 5 5.5M1.5 19c0-2.3 1.5-4 3.5-4M22.5 19c0-2.3-1.5-4-3.5-4'/>",board:"<rect x='3' y='4' width='18' height='12' rx='1.5'/><path d='M12 16v4M8 20h8M7 12l3-3 3 2 4-4'/>",clock:"<circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/>",bulb:"<path d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z'/>",clip:"<rect x='5' y='4' width='14' height='17' rx='2'/><path d='M9 4V3h6v1M9 10h6M9 14h6M9 18h3'/>",doc:"<path d='M6 3h9l4 4v14H6z'/><path d='M14 3v5h5M9 13l2 2 4-4M9 18h6'/>",pie:"<path d='M12 3v9h9A9 9 0 1 1 12 3z'/><path d='M15 3.5A9 9 0 0 1 20.5 9H15z'/>",heart:"<path d='M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'/>",shield:"<path d='M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z'/><path d='M9 12l2 2 4-4'/>",rocket:"<path d='M12 15l-3-3c1-4 4-8 10-9-1 6-5 9-7 12z'/><path d='M9 12l-4 1-2 3 4 1M12 15l-1 4 3 2 1-4'/><circle cx='15' cy='8' r='1.5'/>",dl:"<path d='M12 3v11m0 0l-4-4m4 4l4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4'/>",check:"<rect x='3' y='3' width='18' height='18' rx='3'/><path d='M8 12l3 3 5-6'/>",pair:"<circle cx='7' cy='9' r='3'/><circle cx='17' cy='9' r='3'/><path d='M2 20c0-3 2.2-5 5-5s5 2 5 5M12 20c0-3 2.2-5 5-5s5 2 5 5'/>",hash:"<path d='M9 3L7 21M17 3l-2 18M4 9h17M3 15h17'/>",puzzle:"<path d='M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H4v-4a2 2 0 1 0 0-4z'/>",book:"<path d='M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5zM4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3'/>",layers:"<path d='M12 3l9 5-9 5-9-5z'/><path d='M3 13l9 5 9-5'/>",chart:"<path d='M3 17l6-6 4 4 8-8M15 7h6v6'/>",eye:"<path d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/>",chip:"<rect x='7' y='7' width='10' height='10' rx='1.5'/><path d='M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4'/>",phone:"<rect x='6' y='2' width='12' height='20' rx='2.5'/><path d='M11 18h2'/>",ticket:"<path d='M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z'/><path d='M14 7v10' stroke-dasharray='2 2'/>",folder:"<path d='M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z'/>",tag:"<path d='M3 12V4h8l10 10-8 8z'/><circle cx='7.5' cy='7.5' r='1.5'/>",copy:"<rect x='8' y='8' width='12' height='12' rx='2'/><path d='M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3'/>",cloud:"<path d='M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4 4 0 0 1 0 9'/><path d='M12 12v8m-3-5l3-3 3 3'/>",leaf:"<path d='M5 19c0-8 6-14 15-14 0 9-6 15-14 15z'/><path d='M5 19l8-8'/>",trophy:"<path d='M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 21h6M10 17h4v4h-4z'/>",house:"<path d='M3 11l9-7 9 7v9H3z'/><path d='M9 20v-6h6v6'/>",search:"<circle cx='11' cy='11' r='7'/><path d='M20 20l-4-4'/>",refresh:"<path d='M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7'/>",usercheck:"<circle cx='9' cy='8' r='4'/><path d='M2 21c0-4 3-7 7-7s7 3 7 7M16 11l2 2 4-4'/>",mic:"<rect x='9' y='3' width='6' height='11' rx='3'/><path d='M5 11a7 7 0 0 0 14 0M12 18v3'/>",star:"<path d='M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z'/>",graph:"<path d='M3 3v18h18'/><path d='M6 17c3-9 6-9 9-4s3 5 5 1'/>",tri:"<path d='M12 4L3 20h18z'/><path d='M12 4v16' stroke-dasharray='2 2'/>",calc:"<rect x='5' y='2' width='14' height='20' rx='2'/><path d='M8 6h8v3H8zM8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01'/>",compass:"<circle cx='12' cy='5' r='2'/><path d='M11 7L6 21M13 7l5 14M8 15h8'/>",ruler:"<rect x='2' y='8' width='20' height='8' rx='1.5'/><path d='M6 8v3M10 8v4M14 8v3M18 8v4'/>",sigma:"<path d='M18 5H6l6 7-6 7h12'/>",cal:"<rect x='3' y='5' width='18' height='16' rx='2'/><path d='M3 10h18M8 3v4M16 3v4M8 14h3M13 14h3M8 17h3'/>",xls:"<rect x='3' y='3' width='18' height='18' rx='2'/><path d='M3 9h18M3 15h18M9 3v18'/>",hand:"<path d='M8 21v-5L5 12V7a1 1 0 0 1 2 0v3V5a1 1 0 0 1 2 0v5V4a1 1 0 0 1 2 0v6V5a1 1 0 0 1 2 0v8l2-2a1.5 1.5 0 0 1 2 2l-4 5v3'/>",mag:"<rect x='3' y='3' width='18' height='18' rx='2'/><path d='M7 7h10M7 11h6M7 15h10M7 19h4'/>",wind:"<path d='M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7'/>",alert:"<path d='M12 3l9 16H3z'/><path d='M12 10v4M12 17v.5'/>",flagi:"<path d='M5 21V4M5 4h11l-2 4 2 4H5'/>"};
 const FLAG="<svg class='flag' viewBox='0 0 30 20' aria-hidden='true'><rect width='8' height='20' fill='#d7262f'/><rect x='8' width='22' height='6.7' fill='#00843d'/><rect x='8' y='6.7' width='22' height='6.6' fill='#fff'/><rect x='8' y='13.3' width='22' height='6.7' fill='#111'/></svg>";
 const ic=n=>n=='uae'?FLAG:`<svg class='ico' viewBox='0 0 24 24' aria-hidden='true'>${ICO[n]||''}</svg>`;
@@ -400,7 +401,7 @@ document.getElementById('nav').innerHTML=`<a href="#home" data-id="home">${B('ا
 /* banner art: math motifs */
 const MOT={plan:"<path d='M30 170 C90 40 150 40 190 120 S280 200 340 60' fill='none' stroke='#fff' stroke-opacity='.35' stroke-width='2'/>",lead:"<path d='M40 180L120 60L200 180Z' fill='none' stroke='#fff' stroke-opacity='.3' stroke-width='2'/><path d='M120 60V180' stroke='#fff' stroke-opacity='.2' stroke-dasharray='4 5'/>",assess:"<circle cx='110' cy='120' r='62' fill='none' stroke='#fff' stroke-opacity='.25' stroke-width='14' stroke-dasharray='160 400'/>",support:"<path d='M40 190h70v-40h70v-40h70v-40' fill='none' stroke='#fff' stroke-opacity='.3' stroke-width='2'/>",quality:"<rect x='50' y='60' width='120' height='120' rx='8' fill='none' stroke='#fff' stroke-opacity='.25' stroke-width='2' transform='rotate(12 110 120)'/>",init:"<path d='M60 180 Q120 40 180 110 T300 60' fill='none' stroke='#fff' stroke-opacity='.3' stroke-width='2' stroke-dasharray='6 6'/>"};
 const SFL={identity:['star','target','grp'],team:['grp','sigma','usercheck'],meetings:['clip','check','bulb'],workshops:['bulb','pair','clock'],routine:['bulb','pair','ticket'],strategies:['pair','puzzle','hash'],planning:['layers','book','cloud'],assessment:['pie','check','cal'],data:['chart','xls','target'],progress:['target','check','usercheck'],support:['star','refresh','pair'],sen:['heart','book','layers'],quality:['folder','tag','check'],initiatives:['leaf','chip','trophy'],environment:['calc','ruler','graph'],library:['doc','folder','cloud'],checklist:['star','eye','shield']};
-const ART=(s)=>{const f=SFL[s[0]]||[];return `<svg class='bart' viewBox='0 0 360 220' aria-hidden='true'><g stroke='#fff' stroke-opacity='.07'>${[40,80,120,160,200].map(y=>`<path d='M0 ${y}H360'/>`).join('')}${[40,80,120,160,200,240,280,320].map(x=>`<path d='M${x} 0V220'/>`).join('')}</g>${MOT[s[2]]}<circle cx='220' cy='110' r='66' fill='#fff' fill-opacity='.14' stroke='#fff' stroke-opacity='.4'/><circle cx='220' cy='110' r='48' fill='#fff' fill-opacity='.1'/><text x='220' y='132' text-anchor='middle' font-family='Readex Pro,sans-serif' font-weight='700' font-size='58' fill='#fff' fill-opacity='.95'>${s[1]}</text>${f.map((n,j)=>{const p=[[110,40],[330,95],[285,192]][j];return `<g class='flo' style='animation-delay:${j*-1.7}s'><circle cx='${p[0]}' cy='${p[1]}' r='22' fill='${j==1?'#ffb199':'#fff'}'/><g transform='translate(${p[0]-12} ${p[1]-12})' style='fill:none;stroke:${j==1?'#0a1f45':BC[s[2]]}' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'>${ICO[n]}</g></g>`}).join('')}<circle cx='338' cy='150' r='5' fill='#ffb199'/></svg>`};
+const ART=(s)=>{const f=SFL[s[0]]||[];return `<svg class='bart' viewBox='0 0 360 220' aria-hidden='true'><g stroke='#fff' stroke-opacity='.07'>${[40,80,120,160,200].map(y=>`<path d='M0 ${y}H360'/>`).join('')}${[40,80,120,160,200,240,280,320].map(x=>`<path d='M${x} 0V220'/>`).join('')}</g>${MOT[s[2]]}<circle cx='220' cy='110' r='66' fill='#fff' fill-opacity='.14' stroke='#fff' stroke-opacity='.4'/><circle cx='220' cy='110' r='48' fill='#fff' fill-opacity='.1'/><text x='220' y='132' text-anchor='middle' font-family='Readex Pro,sans-serif' font-weight='700' font-size='58' fill='#fff' fill-opacity='.95'>${s[1]}</text>${f.map((n,j)=>{const p=[[110,40],[330,95],[285,192]][j];return `<g class='flo' style='animation-delay:${j*-1.7}s'><circle cx='${p[0]}' cy='${p[1]}' r='22' fill='${j==1?'#e3c690':'#fff'}'/><g transform='translate(${p[0]-12} ${p[1]-12})' style='fill:none;stroke:${j==1?'#3b0a17':BC[s[2]]}' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'>${ICO[n]}</g></g>`}).join('')}<circle cx='338' cy='150' r='5' fill='#e3c690'/></svg>`};
 const BAN=(s,i,la,le)=>`<div class='ban' style='--bc:${BC[s[2]]}'><div><div class='bsym'>${s[1]}<small>${i+1}</small></div><h2>${B2(s[3],s[4])}</h2><p>${B(la,le)}</p></div>${ART(s)}</div>`;
 const FLOW=(a,col)=>`<div class='fl'>${a.map(x=>`<div class='fs' style='--fc:var(${col})'><span class='fi'>${ic(x[0])}</span><b>${B(x[1],x[2])}</b>${x[3]?`<small>${B(x[3],x[4])}</small>`:''}</div>`).join('')}</div>`;
 const card=(icn,a,e,pa,pe,pill)=>`<div class="card">${icn?`<span class='ib'>${ic(icn)}</span>`:''}<h3>${B2(a,e)}</h3>${Array.isArray(pa)?UL(pa,pe):`<p>${B(pa,pe)}</p>`}${pill?`<span class="pill">${pill}</span>`:''}</div>`;
@@ -426,13 +427,13 @@ H.identity=sec('identity','قسم واحد بممارسات موحّدة: نفس
 
 /* 2 team */
 const TEACH=[['Ayman AL-Tarawneh',['10G3','10G4','11A1']],['Samir Mohammed',['9G1','9G2','9G3','9G4']],['Ahmed Abdelkader',['9A1','9G5','9G6']],['Ahmad Alommari',['11G1','9G7','9G8','9G9']],['Mohammed Alsakkaf',['10G1','10G2','10G8','10G9']],['Mohammad Hamdoni',['10A1','10G5','10G6','10G7']],['Raman Khatwal',['11G2','11G3','11G4','11G5']],['Medhat Sayed',['12A1','12A2','12G1']],['Mina Fali Kirolos',['12G2','12G3','12G4']]];
-const TCOL=['#1d4e89','#0e7c86','#b8640c','#c2402a','#5b45b0','#2f7d32','#a33b7a','#0a1f45','#4a6fa5'];
+const TCOL=['#7a1f35','#0e7c86','#b8640c','#c2402a','#5b45b0','#2f7d32','#a33b7a','#3b0a17','#4a6fa5'];
 const ALL=TEACH.flatMap(t=>t[1]),G=[9,10,11,12].map(g=>ALL.filter(s=>s.startsWith(String(g))).length),GMAX=Math.max(...G);
 document.getElementById('kpSec').textContent=ALL.length;
-const GC=['#0e7c86','#1d4e89','#b8640c','#5b45b0'];
+const GC=['#0e7c86','#7a1f35','#b8640c','#5b45b0'];
 H.team=sec('team','تسعة معلمين يغطّون الصفوف من التاسع إلى الثاني عشر بمساريها العام والمتقدم. الأسماء كما في الجدول المدرسي، وتُكتب بهذه الصيغة على كل ملف.','Nine teachers across Grades 9–12, General and Advanced. Names as in the school timetable, written exactly like this on every file.',
 `<div class="dash"><div class="card"><h3>${B2('الشعب حسب الصف','Sections by grade')}</h3><div class="gb" id="gb">${G.map((n,i)=>`<div style="--gc:${GC[i]}"><b>${n}</b><i data-h="${Math.round(n/GMAX*85)}"></i></div>`).join('')}</div><div class="gbl">${[9,10,11,12].map(g=>`<span>${B('الصف '+g,'Grade '+g)}</span>`).join('')}</div></div>
-<div class="card" style="background:linear-gradient(160deg,#1d4e89,var(--deep));color:#fff;border:0"><h3 style="color:#ffb199">${B2('بالأرقام','In numbers')}</h3><div class="sev" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[[ALL.length,'شعبة','sections'],[9,'معلمين','teachers'],[ALL.filter(s=>s.includes('A')).length,'شعب متقدم','advanced sections'],[ALL.filter(s=>s.includes('G')).length,'شعب عام','general sections']].map(x=>`<div style="--sc:rgba(255,255,255,.1)"><b class="num">${x[0]}</b>${B(x[1],x[2])}</div>`).join('')}</div></div></div>
+<div class="card" style="background:linear-gradient(160deg,#7a1f35,var(--deep));color:#fff;border:0"><h3 style="color:#e3c690">${B2('بالأرقام','In numbers')}</h3><div class="sev" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[[ALL.length,'شعبة','sections'],[9,'معلمين','teachers'],[ALL.filter(s=>s.includes('A')).length,'شعب متقدم','advanced sections'],[ALL.filter(s=>s.includes('G')).length,'شعب عام','general sections']].map(x=>`<div style="--sc:rgba(255,255,255,.1)"><b class="num">${x[0]}</b>${B(x[1],x[2])}</div>`).join('')}</div></div></div>
 <h3 class="h3x">${B2('المعلمون وشعبهم','Teachers and their sections')}</h3>
 <div class="teach">${TEACH.map((t,i)=>`<div class="tc" style="--ac:${TCOL[i]}"><span class="av">${t[0].split(' ').map(w=>w[0]).slice(0,2).join('')}</span><div><b>${t[0]}</b><div class="chips">${t[1].map(s=>`<span>${s}</span>`).join('')}</div></div></div>`).join('')}</div>
 <p class="note">${B('أي ملف يخص أ. Raman يُعدّ بالإنجليزية فقط.','Any file for Mr. Raman is prepared in English only.')}</p>`);
@@ -463,7 +464,7 @@ H.strategies=sec('strategies','بنك استراتيجيات القسم لحصص
 <div class="grid">${[['search','تحليل الخطأ','Error analysis','حل طالب فيه خطأ مقصود: يكتشفه الطلاب ويصححونه ويبررون.','A solution with a planted error: students find it, fix it and justify.'],['graph','تمثيلات متعددة','Multiple representations','جدول، رسم، معادلة، وصف لفظي للمفهوم نفسه.','Table, graph, equation and words for the same idea.'],['puzzle','جيغسو','Jigsaw','كل مجموعة تتقن طريقة حل ثم تعلّمها للبقية.','Each group masters one method, then teaches the others.'],['chip','GeoGebra وDesmos','GeoGebra & Desmos','منزلقات لاكتشاف أثر المعاملات وتحويلات الدوال.','Sliders to discover parameters and function transformations.'],['grp','أدوار المجموعة','Group roles','بطاقة الكف: قائد، كاتب، متحدث، مراقب وقت، مدقّق.','The hand card: leader, scribe, speaker, timekeeper, checker.'],['eye','التقييم من أجل التعلم','Assessment for learning','سبورات صغيرة وبطاقات أسماء عشوائية وإشارة الإبهام.','Mini whiteboards, random name cards, thumbs signal.']].map(c=>card(c[0],c[1],c[2],c[3],c[4])).join('')}</div>`);
 
 /* 7 planning */
-const WL=[['#0e7c86','تأسيسي','Support'],['#0e7c86','تأسيسي','Support'],['#0e7c86','تأسيسي','Support'],['#1d4e89','أساسي','Core'],['#1d4e89','أساسي','Core'],['#c2402a','تحدٍّ','Challenge']];
+const WL=[['#0e7c86','تأسيسي','Support'],['#0e7c86','تأسيسي','Support'],['#0e7c86','تأسيسي','Support'],['#7a1f35','أساسي','Core'],['#7a1f35','أساسي','Core'],['#c2402a','تحدٍّ','Challenge']];
 H.planning=sec('planning','قوالب موحّدة للتخطيط وأوراق العمل، وقواعد ثابتة لكتابة الرياضيات في كل ملف.','Unified planning and worksheet templates, and fixed rules for writing mathematics in every file.',
 `<div class="card" style="margin-bottom:20px"><h3>${B2('تشريح ورقة العمل المتمايزة','Anatomy of a differentiated worksheet')}</h3><div class="wsr">${WL.map((l,k)=>`<div style="--wc:${l[0]}"><i>${k+1}</i>${B(l[1],l[2])}</div>`).join('')}<div class="wd" style="--wc:#b8640c">${ic('chart')}<span>${B('السؤال 5: تحليل بيانات أو خطأ أو نمذجة','Q5: data, error analysis or modelling')}</span></div></div><p class="note">${B('ورقة A3 لكل حصة، وملف إجابات منفصل لكل درس، وتُعلّق مؤرخة بتغذية راجعة.','One A3 sheet per session, a separate answer key per lesson, displayed dated with feedback.')}</p></div>
 <h3 class="h3x" style="margin-top:0">${B2('الكتابة الرياضية في ملفات القسم','Writing mathematics in department files')}</h3>
@@ -480,17 +481,17 @@ ${FLOW([['book','خطة SSIP','SSIP plan','بلا دروس الإثراء','No e
 const C=2*Math.PI*54;
 const donut=(parts,center,sub)=>{let off=0;return `<svg viewBox="0 0 140 140" role="img" aria-label="${parts.map(p=>p[0]).join(' ')}">${parts.map(p=>{const l=C*p[0]/100,s=`<circle cx="70" cy="70" r="54" fill="none" stroke="${p[1]}" stroke-width="22" stroke-dasharray="${(l-2).toFixed(1)} ${(C-l+2).toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 70 70)"/>`;off+=l;return s}).join('')}<text x="70" y="68" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="24" fill="currentColor">${center}</text><text x="70" y="88" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">${sub}</text></svg>`};
 H.assessment=sec('assessment','سياسة القسم للتقييم المستمر: Assessment Exam بثلاثة نماذج، ومهام أدائية مرتبطة بالهوية الوطنية، وجدول مواصفات لكل اختبار.','The department’s continuous-assessment policy: Assessment Exams in three forms, performance tasks tied to national identity and a blueprint for every exam.',
-`<div class="dash"><div class="card"><h3>${B2('تركيبة Assessment Exam','Assessment Exam make-up')}</h3><div class="donut">${donut([[50,'#b8640c'],[50,'#1d4e89']],'20','marks')}<div class="legend" style="flex:1;min-width:220px"><p style="--lc:#b8640c"><b class="v">5</b> · <b>${B('أسئلة اختيار من متعدد','multiple-choice questions')}</b><br><span class="note">${B('بين 40% و60% من الدرجة','40–60% of the marks')}</span></p><p style="--lc:#1d4e89"><b class="v" dir="ltr" style="unicode-bidi:isolate">3–5</b> · <b>${B('أسئلة كتابية','written questions')}</b><br><span class="note">${B('مقسّمة حسب المعايير ومستويات الطلبة','split by standards and student levels')}</span></p><p class="note">${B('الدرجات أعداد صحيحة فقط. بعض الشعب تُقيَّم من 30.','Whole-number marks only. Some sections are marked out of 30.')}</p></div></div></div>
-<div class="card"><h3>${B2('ثلاثة نماذج ضد الغش','Three forms against copying')}</h3><div class="forms">${[['A','#1d4e89'],['B','#0e7c86'],['C','#5b45b0']].map(f=>`<div style="--fc:${f[1]}"><b>${f[0]}</b>${B('نموذج','Form')}</div>`).join('')}</div><p class="note">${B('نفس المعايير والصعوبة بأرقام مختلفة، مع ملف إجابة نموذجية منفصل.','Same standards and difficulty with different numbers, plus a separate model-answer file.')}</p></div></div>
+`<div class="dash"><div class="card"><h3>${B2('تركيبة Assessment Exam','Assessment Exam make-up')}</h3><div class="donut">${donut([[50,'#b8640c'],[50,'#7a1f35']],'20','marks')}<div class="legend" style="flex:1;min-width:220px"><p style="--lc:#b8640c"><b class="v">5</b> · <b>${B('أسئلة اختيار من متعدد','multiple-choice questions')}</b><br><span class="note">${B('بين 40% و60% من الدرجة','40–60% of the marks')}</span></p><p style="--lc:#7a1f35"><b class="v" dir="ltr" style="unicode-bidi:isolate">3–5</b> · <b>${B('أسئلة كتابية','written questions')}</b><br><span class="note">${B('مقسّمة حسب المعايير ومستويات الطلبة','split by standards and student levels')}</span></p><p class="note">${B('الدرجات أعداد صحيحة فقط. بعض الشعب تُقيَّم من 30.','Whole-number marks only. Some sections are marked out of 30.')}</p></div></div></div>
+<div class="card"><h3>${B2('ثلاثة نماذج ضد الغش','Three forms against copying')}</h3><div class="forms">${[['A','#7a1f35'],['B','#0e7c86'],['C','#5b45b0']].map(f=>`<div style="--fc:${f[1]}"><b>${f[0]}</b>${B('نموذج','Form')}</div>`).join('')}</div><p class="note">${B('نفس المعايير والصعوبة بأرقام مختلفة، مع ملف إجابة نموذجية منفصل.','Same standards and difficulty with different numbers, plus a separate model-answer file.')}</p></div></div>
 <h3 class="h3x">${B2('المستويات المعرفية في جدول المواصفات','Cognitive levels in the blueprint')}</h3>
-<div class="card bars">${[['معرفة وفهم','Knowledge',30,'#0e7c86'],['تطبيق','Application',50,'#1d4e89'],['استدلال','Reasoning',20,'#c2402a']].map(b=>`<div class="row"><div><span>${B(b[0],b[1])}</span><span class="num">${b[2]}%</span></div><div class="tr"><i style="--bc:${b[3]}" data-w="${b[2]}"></i></div></div>`).join('')}<p class="note">${B('الوزن النسبي لكل درس = حصص الدرس ÷ مجموع الحصص، وتُحسب الدرجات بالكود.','Lesson weight = lesson periods ÷ total periods; marks are computed in code.')}</p></div>
+<div class="card bars">${[['معرفة وفهم','Knowledge',30,'#0e7c86'],['تطبيق','Application',50,'#7a1f35'],['استدلال','Reasoning',20,'#c2402a']].map(b=>`<div class="row"><div><span>${B(b[0],b[1])}</span><span class="num">${b[2]}%</span></div><div class="tr"><i style="--bc:${b[3]}" data-w="${b[2]}"></i></div></div>`).join('')}<p class="note">${B('الوزن النسبي لكل درس = حصص الدرس ÷ مجموع الحصص، وتُحسب الدرجات بالكود.','Lesson weight = lesson periods ÷ total periods; marks are computed in code.')}</p></div>
 <h3 class="h3x">${B2('دورة الاختبار في القسم','The department exam cycle')}</h3>
 ${FLOW([['xls','جدول المواصفات','Blueprint'],['copy','3 نماذج + إجابة','3 forms + key'],['cal','روزنامة الاختبارات','Exam calendar','حصص المعلم الفعلية','On real math periods'],['check','التطبيق والرصد','Apply & record','SIS: حفظ فقط','SIS: Save only'],['chart','التحليل','Analyse'],['heart','الدعم','Support']],'--c3')}
 <div class="grid" style="margin-top:14px">${card('flagi','المهمة الأدائية','Performance task',['مرتبطة بالهوية الوطنية والحياة الواقعية','من 15 إلى 20 سؤالاً مترابطاً من خطوة أو خطوتين','صفحة أسئلة + صفحة روبريك مبسّط','ملف إجابة نموذجية'],['Tied to national identity and real life','15–20 linked one- or two-step questions','One question page + a simple rubric page','A model-answer file'])}${card('cal','روزنامة الاختبارات','Exam calendar',['على حصص الرياضيات الفعلية لكل شعبة','لا جمعة، ولا الحصة الأولى أو الأخيرة','لا الحصة بعد الفسحة','لون لكل معلم'],['On each section’s real math periods','No Friday, not the first or last period','Not the period after the break','One colour per teacher'])}${card('ticket','الاختبارات الإلكترونية','Online tests',['Microsoft Forms بحساب الوزارة أو LMS','اختبارات تفاعلية لكل صف برابط واحد','نموذج جديد في كل محاولة'],['Microsoft Forms (MoE account) or LMS','Interactive practice exams under one link','A new form each attempt'])}</div>`);
 
 /* 9 data */
 H.data=sec('data','البيانات تقود القرار: تراكر لكل معلم، وملف رئيسي للقسم، وتحليل للبنود والنواتج بعد كل اختبار.','Data drives decisions: a tracker per teacher, a department master file and item and outcome analysis after every exam.',
-`<div class="dash"><div class="card"><h3>${B2('المؤشر الداخلي في التراكر','The internal indicator')}</h3><div class="donut">${donut([[50,'#1d4e89'],[30,'#0e7c86'],[10,'#b8640c'],[10,'#c2402a']],'100','internal')}<div class="legend" style="flex:1;min-width:200px">${[['50','الاختبارات','Exams','#1d4e89'],['30','المهام','Tasks','#0e7c86'],['10','الواجبات','Homework','#b8640c'],['10','السلوك','Behaviour','#c2402a']].map(x=>`<p style="--lc:${x[3]};margin-bottom:6px"><b class="v">${x[0]}</b> · ${B(x[1],x[2])}</p>`).join('')}</div></div><p class="note">${B('منفصل عن درجة الوزارة من 100، التي تُجمع وحدها في الملف الرئيسي للقسم.','Kept separate from the ministry mark out of 100, which alone feeds the department master file.')}</p></div>
+`<div class="dash"><div class="card"><h3>${B2('المؤشر الداخلي في التراكر','The internal indicator')}</h3><div class="donut">${donut([[50,'#7a1f35'],[30,'#0e7c86'],[10,'#b8640c'],[10,'#c2402a']],'100','internal')}<div class="legend" style="flex:1;min-width:200px">${[['50','الاختبارات','Exams','#7a1f35'],['30','المهام','Tasks','#0e7c86'],['10','الواجبات','Homework','#b8640c'],['10','السلوك','Behaviour','#c2402a']].map(x=>`<p style="--lc:${x[3]};margin-bottom:6px"><b class="v">${x[0]}</b> · ${B(x[1],x[2])}</p>`).join('')}</div></div><p class="note">${B('منفصل عن درجة الوزارة من 100، التي تُجمع وحدها في الملف الرئيسي للقسم.','Kept separate from the ministry mark out of 100, which alone feeds the department master file.')}</p></div>
 <div class="card" style="background:linear-gradient(160deg,#b8640c,#5a2e05);color:#fff;border:0"><h3 style="color:#fff">${B2('حدود القراءة','Reading thresholds')}</h3>${[['70%','إتقان','Mastery'],['< 50%','دون المتوقع','Below expectation'],['< 0.30','بند صعب جداً','Very hard item'],['> 0.90','بند سهل جداً','Very easy item'],['< 0.20','تمييز ضعيف','Weak discrimination']].map(x=>`<p style="display:flex;justify-content:space-between;gap:10px;margin:0 0 8px;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:6px"><span>${B(x[1],x[2])}</span><b class="num" dir="ltr">${x[0]}</b></p>`).join('')}</div></div>
 <h3 class="h3x">${B2('بعد كل اختبار','After every exam')}</h3>
 ${FLOW([['xls','رصد الدرجات','Record marks','تراكر المعلم','Teacher tracker'],['search','تحليل البنود','Item analysis','الصعوبة والتمييز والبدائل','Difficulty, discrimination, distractors'],['target','تحليل النواتج','Outcome analysis','أضعف 3 نواتج أولاً','Weakest 3 outcomes first'],['layers','التجميع','Grouping','دعم · أساسي · تحدٍّ','Support · core · challenge'],['heart','الإجراء','Action','خطط دعم وإعادة قياس','Support plans and re-assessment']],'--c3')}
@@ -502,14 +503,14 @@ H.progress=sec('progress','لوحة إنجاز التسليمات الأسبوع
 
 /* 10 support */
 H.support=sec('support','من التشخيص إلى التدخل: كل طالب في مستوى، ولكل مستوى تدخل وإعادة قياس.','From diagnosis to intervention: every student in a tier, every tier with an intervention and re-assessment.',
-`<div class="sup"><div class="pyr">${[['#c2402a','heart','المستوى 3: مكثّف','Tier 3: Intensive','30% فأقل · خطة فردية ومتابعة يومية','30% or less · individual plan, daily check-in',46],['#b8640c','target','المستوى 2: موجّه','Tier 2: Targeted','دون حد النجاح · مجموعة صغيرة','Below the pass mark · small group',72],['#1d4e89','grp','المستوى 1: صفي','Tier 1: Core','ناجح دون تقدم · خطة جماعية','Passing without progress · group plan',100]].map(p=>`<div class="pr" style="--pc:${p[0]};width:${p[6]}%">${ic(p[1])}<span><b>${B(p[2],p[3])}</b><small>${B(p[4],p[5])}</small></span></div>`).join('')}</div><div class="enr">${ic('star')}<b>${B('تحدٍّ وإثراء','Challenge & enrichment')}</b><small>${B('السؤال 6 في كل ورقة، ومسائل غير روتينية، وقيادة المجموعات.','Question 6 on every sheet, non-routine problems and group leadership.')}</small></div></div>
+`<div class="sup"><div class="pyr">${[['#c2402a','heart','المستوى 3: مكثّف','Tier 3: Intensive','30% فأقل · خطة فردية ومتابعة يومية','30% or less · individual plan, daily check-in',46],['#b8640c','target','المستوى 2: موجّه','Tier 2: Targeted','دون حد النجاح · مجموعة صغيرة','Below the pass mark · small group',72],['#7a1f35','grp','المستوى 1: صفي','Tier 1: Core','ناجح دون تقدم · خطة جماعية','Passing without progress · group plan',100]].map(p=>`<div class="pr" style="--pc:${p[0]};width:${p[6]}%">${ic(p[1])}<span><b>${B(p[2],p[3])}</b><small>${B(p[4],p[5])}</small></span></div>`).join('')}</div><div class="enr">${ic('star')}<b>${B('تحدٍّ وإثراء','Challenge & enrichment')}</b><small>${B('السؤال 6 في كل ورقة، ومسائل غير روتينية، وقيادة المجموعات.','Question 6 on every sheet, non-routine problems and group leadership.')}</small></div></div>
 <h3 class="h3x">${B2('خطة الدعم الفردية: أربعة أسابيع','Individual support plan: four weeks')}</h3>
-<div class="wk">${[['#0e7c86','الأسبوع 1','Week 1','بطاقة خروج على الفجوة الأولى','Exit card on gap 1'],['#1d4e89','الأسبوع 2','Week 2','اختبار قصير من 10 أسئلة','A 10-item quiz'],['#b8640c','الأسبوع 3','Week 3','5 مسائل بخطوات كاملة','5 problems with full steps'],['#c2402a','الأسبوع 4','Week 4','اختبار موازٍ ومعيار الخروج','Parallel test and exit criterion']].map(w=>`<div style="--wc:${w[0]}"><b>${B(w[1],w[2])}</b>${B(w[3],w[4])}</div>`).join('')}</div>
+<div class="wk">${[['#0e7c86','الأسبوع 1','Week 1','بطاقة خروج على الفجوة الأولى','Exit card on gap 1'],['#7a1f35','الأسبوع 2','Week 2','اختبار قصير من 10 أسئلة','A 10-item quiz'],['#b8640c','الأسبوع 3','Week 3','5 مسائل بخطوات كاملة','5 problems with full steps'],['#c2402a','الأسبوع 4','Week 4','اختبار موازٍ ومعيار الخروج','Parallel test and exit criterion']].map(w=>`<div style="--wc:${w[0]}"><b>${B(w[1],w[2])}</b>${B(w[3],w[4])}</div>`).join('')}</div>
 <div class="grid" style="margin-top:14px">${card('ticket','تدخّل سريع','Quick intervention','ورقة واحدة لكل طالب عند صعوبة مبكرة: ملاحظة، سبب محتمل، إجراء فوري واحد، وموعد متابعة.','One page per student for an early difficulty: observation, likely cause, one immediate action and a follow-up date.')}${card('chart','متتبع الدعم الأكاديمي','Academic Support Tracker','طلبة الصفين 9 و10 الضعاف على Power Outcomes، بأوراق علاجية عربية لكل ناتج وأدلة مصوّرة على ون درايف.','Weak Grade 9–10 students on the Power Outcomes, with an Arabic remedial sheet per outcome and photo evidence on OneDrive.')}${card('refresh','إعادة القياس','Re-assessment','اختبار موازٍ بنفس الدرجة الكلية، ومقارنة قبل وبعد التدخل.','A parallel test with the same total, comparing before and after.')}</div>`);
 
 /* 11 SEN */
 H.sen=sec('sen','ملزمات «نحو القمّة» المعدّلة لطلبة خطط التعديل: محتوى بأربع فئات، وعرض يناسب نوع الإعاقة، ونسخة لكل طالب.','“Towards the Summit” adapted booklets for students on modification plans: content in four categories, presentation matched to disability type, one copy per student.',
-`<div class="sev">${[['#0e7c86','1','بسيط','Mild'],['#1d4e89','2','متوسط','Moderate'],['#b8640c','3','شديد','Severe'],['#c2402a','4','شديد جداً','Profound']].map(s=>`<div style="--sc:${s[0]}"><b>${s[1]}</b>${B('فئة المحتوى: '+s[2],'Content category: '+s[3])}</div>`).join('')}</div>
+`<div class="sev">${[['#0e7c86','1','بسيط','Mild'],['#7a1f35','2','متوسط','Moderate'],['#b8640c','3','شديد','Severe'],['#c2402a','4','شديد جداً','Profound']].map(s=>`<div style="--sc:${s[0]}"><b>${s[1]}</b>${B('فئة المحتوى: '+s[2],'Content category: '+s[3])}</div>`).join('')}</div>
 <div class="grid" style="margin-top:14px">${card('book','على الغلاف','On the cover',['اسم الطالب وصفه ورقمه','معلم الرياضيات للشعبة','نوع الخطة «تعديل»','أهداف قصيرة وطويلة المدى'],['Student name, class and number','The section’s math teacher','Plan type “modification”','Short- and long-term goals'])}${card('layers','العرض حسب نوع الإعاقة','Presentation by disability',['خطوط أكبر ومسافات أوسع','صور ومحسوسات وتلوين','خطوات قصيرة مجزأة'],['Larger type and spacing','Pictures, manipulatives, colour','Short chunked steps'])}${card('folder','الحفظ','Filing','Word وPDF في مجلد SEN لكل معلم لديه طلبة خطة تعديل فقط.','Word and PDF in a per-teacher SEN folder, only for teachers with such students.')}</div>`);
 
 /* 12 quality */
@@ -551,7 +552,7 @@ H.library=sec('library','أحدث النماذج المعتمدة في القس�
 const CK=[['قواعد الصف والمواطنة الرقمية معروضة','Class rules & digital citizenship shown'],['الخطة الموحّدة جاهزة ومطابقة للحصة','The unified plan matches the lesson'],['أهداف إجرائية معروضة شفهياً وكتابياً','Measurable objectives shared'],['تهيئة بسؤال فكّر–زاوج–شارك وربط بالإمارات','TPS hook and UAE link'],['صندوق القوانين قبل المثال المحلول','Laws box before the worked example'],['الكسور فوق بعض والرموز صحيحة في العرض','Stacked fractions and correct notation on slides'],['نشاط GeoGebra أو Desmos أو استكشاف','A GeoGebra, Desmos or exploration task'],['عمل في مجموعات بأدوار وخطة جلوس','Group work with roles and seating'],['الرؤوس المرقّمة','Numbered Heads Together'],['ورقة متمايزة <bdi dir="ltr">3·2·1</bdi> بسؤال تحليل','A <bdi dir="ltr">3·2·1</bdi> sheet with an analysis question'],['دعم موجّه للطلبة المستهدفين وأصحاب الهمم','Support for targeted students and students of determination'],['تذكرة خروج إلكترونية','E-exit ticket'],['أوراق معلّقة مؤرخة بتغذية راجعة','Dated displays with feedback'],['الأدلة مرفوعة على ون درايف','Evidence on OneDrive']];
 const CR=2*Math.PI*56;
 H.checklist=sec('checklist','تحقق ذاتي سريع قبل الحصة أو بعدها، مبني على روتين القسم. يُحفظ على جهازك فقط.','A quick self-check before or after a lesson, built on the department routine. Saved on your device only.',
-`<div class="ck"><div>${CK.map((k,i)=>`<label><input type="checkbox" id="ck${i}"><span>${B(k[0],k[1])}</span></label>`).join('')}</div><div class="meter"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="56" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="12"/><circle id="mring" cx="70" cy="70" r="56" fill="none" stroke="#ffb199" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 ${CR.toFixed(1)}" transform="rotate(-90 70 70)" style="transition:stroke-dasharray .4s"/><text id="pc" x="70" y="80" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="30" fill="#fff">0%</text></svg><span id="pn"></span><br><button type="button" id="rs">${B('مسح','Reset')}</button></div></div>`);
+`<div class="ck"><div>${CK.map((k,i)=>`<label><input type="checkbox" id="ck${i}"><span>${B(k[0],k[1])}</span></label>`).join('')}</div><div class="meter"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="56" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="12"/><circle id="mring" cx="70" cy="70" r="56" fill="none" stroke="#e3c690" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 ${CR.toFixed(1)}" transform="rotate(-90 70 70)" style="transition:stroke-dasharray .4s"/><text id="pc" x="70" y="80" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="30" fill="#fff">0%</text></svg><span id="pn"></span><br><button type="button" id="rs">${B('مسح','Reset')}</button></div></div>`);
 
 document.getElementById('main').innerHTML=SEC.map(s=>H[s[0]]).join('');
 
@@ -588,7 +589,7 @@ const TK=[['ayman','Ayman AL-Tarawneh'],['samir','Samir Mohammed'],['ahmedk','Ah
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pctOf=w=>w&&Array.isArray(w.v)&&w.v.length?Math.round(w.v.reduce((s,x)=>s+(+x||0),0)/w.v.length*100):null;
 const stOf=p=>p==null?['n','لا بيانات','No data']:p>=80?['g','ممتاز','Excellent']:p>=60?['y','جيد','Good']:['r','يحتاج متابعة','Needs follow-up'];
-const ring=(p,size=72,col)=>{const r=30,c=2*Math.PI*r,v=p??0,cl=col||(p==null?'#9fb0cf':p>=80?'#2f7d32':p>=60?'#b8640c':'#c2402a');return `<svg viewBox="0 0 76 76" aria-hidden="true" style="width:${size}px;height:${size}px"><circle cx="38" cy="38" r="${r}" fill="none" style="stroke:var(--soft)" stroke-width="8"/><circle cx="38" cy="38" r="${r}" fill="none" stroke="${cl}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(c*v/100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 38 38)"/><text x="38" y="43" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="16" fill="currentColor">${p==null?'—':p+'%'}</text></svg>`};
+const ring=(p,size=72,col)=>{const r=30,c=2*Math.PI*r,v=p??0,cl=col||(p==null?'#cfaeb5':p>=80?'#2f7d32':p>=60?'#b8640c':'#c2402a');return `<svg viewBox="0 0 76 76" aria-hidden="true" style="width:${size}px;height:${size}px"><circle cx="38" cy="38" r="${r}" fill="none" style="stroke:var(--soft)" stroke-width="8"/><circle cx="38" cy="38" r="${r}" fill="none" stroke="${cl}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(c*v/100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 38 38)"/><text x="38" y="43" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="16" fill="currentColor">${p==null?'—':p+'%'}</text></svg>`};
 const lastW=d=>d&&Array.isArray(d.weeks)&&d.weeks.length?d.weeks[d.weeks.length-1]:null;
 const fmtW=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));return m?`${+m[3]}/${+m[2]}`:esc(s)};
 const pg=()=>document.getElementById('pg');
