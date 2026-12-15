@@ -37,7 +37,7 @@ for folder, key in FOLD.items():
             if r.startswith('Tasks & Worksheets/') or 'worksheet' in low or 'ورقة' in r:
                 W['v'][3 if is_sen else 2] = 1
             if is_sen: W['v'][3] = 1
-            if len(W['files']) < 20 and (low.endswith('.pdf') or low.endswith('.docx')):
+            if len(W['files']) < 20 and low.endswith('.pdf'):
                 W['files'].append({'n': name, 'u': link(p)})
             continue
         top = r.split('/')[0]
