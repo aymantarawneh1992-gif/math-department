@@ -648,8 +648,8 @@ async function renderProgress(){const el=pg();if(!SESSION){el.innerHTML=loginVie
  }else{const d=await loadTeacher(SESSION.who);el.innerHTML=bar+(d?teacherDetail(d,true)+(await evidenceHtml(d)):`<div class="empty">${ic('clock')}<p style="margin:0">${B('لا بيانات لك في هذا الفصل بعد.','No data for you in this term yet.')}</p></div>`)}
  document.getElementById('out').onclick=()=>{SESSION=null;try{sessionStorage.removeItem('mk')}catch(e){}renderProgress()}}
 function wireLogin(){const go=document.getElementById('go'),pw=document.getElementById('pw');const run=async()=>{go.disabled=true;try{await keyring();const who=document.getElementById('who').value;const keys={};
-  if(who=='leads'){const all=JSON.parse(new TextDecoder().decode(await unwrap(KR.leads,pw.value.trim().toLowerCase())));for(const k in all)keys[k]=await aesKey(u8(all[k]))}
-  else{keys[who]=await aesKey(await unwrap(KR.teachers[who].w,pw.value.trim().toLowerCase()))}
+  if(who=='leads'){const all=JSON.parse(new TextDecoder().decode(await unwrap(KR.leads,pw.value.trim().toUpperCase())));for(const k in all)keys[k]=await aesKey(u8(all[k]))}
+  else{keys[who]=await aesKey(await unwrap(KR.teachers[who].w,pw.value.trim().toUpperCase()))}
   SESSION={role:who=='leads'?'leads':'teacher',who,keys};renderProgress()}catch(e){pg().innerHTML=loginView(B('كلمة السر غير صحيحة.','Wrong password.'));wireLogin()}};
  go.onclick=run;pw.addEventListener('keydown',e=>{if(e.key=='Enter')run()})}
 async function loadProgress(){renderProgress()}
