@@ -51,9 +51,27 @@ html[lang=en] body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
 .term select{font:600 14px "IBM Plex Sans Arabic",sans-serif;min-height:40px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;padding:0 12px}
 .term select option{color:#2a1418}
 @media(max-width:560px){.term>span{display:none}}
-.nav{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px) 8px;scrollbar-width:none}
-.nav a{flex:none;color:#f1dfe3;text-decoration:none;font-size:14px;padding:5px 12px;border-radius:99px}
-.nav a:hover,.nav a.on{background:rgba(201,164,92,.22);color:#fff}
+.nav{padding:0 max(5vw,16px) 8px}
+.navt{display:none}
+.navg{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.nh,.ddb{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;color:#f1dfe3;text-decoration:none;font:500 14px "IBM Plex Sans Arabic",sans-serif;padding:0 13px;border-radius:99px;border:0;background:transparent;cursor:pointer}
+.ddb svg{width:12px;height:12px;transition:transform .2s}.dd.open .ddb svg{transform:rotate(180deg)}
+.nh:hover,.nh.on,.ddb:hover,.dd.open .ddb,.dd.on .ddb{background:rgba(201,164,92,.22);color:#fff}
+.dd.on .ddb{box-shadow:inset 0 -2px 0 var(--cor)}
+.dd{position:relative}
+.ddm{display:none;position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:250px;background:var(--deep);border:1px solid rgba(201,164,92,.45);border-radius:14px;padding:6px;box-shadow:0 18px 40px rgba(20,0,6,.45);z-index:40}
+.dd.open .ddm{display:grid;gap:2px}
+.ddm a{display:flex;align-items:center;gap:10px;color:#f6e8eb;text-decoration:none;font-size:14px;padding:8px 10px;border-radius:10px;min-height:40px}
+.ddm a i{font:700 13px "Readex Pro",sans-serif;font-style:normal;width:28px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center;background:rgba(201,164,92,.18);color:#e3c690}
+.ddm a:hover,.ddm a.on{background:rgba(201,164,92,.22);color:#fff}.ddm a.on i{background:var(--cor);color:var(--deep)}
+@media(max-width:760px){
+ .navt{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:600 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+ .navt svg{width:18px;height:18px}.navt .cur{opacity:.8;font-weight:400}
+ .navg{display:none;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:2px;margin-top:8px;max-height:calc(100dvh - 150px);overflow-y:auto;background:var(--deep);border:1px solid rgba(201,164,92,.35);border-radius:14px;padding:8px}
+ .nav.open .navg{display:flex}
+ .ddb{pointer-events:none;color:#e3c690;font-weight:700;font-size:13px;min-height:30px;margin-top:6px;background:transparent!important;box-shadow:none!important}.ddb svg{display:none}
+ .ddm{display:grid;position:static;min-width:0;box-shadow:none;border:0;padding:0 4px;background:transparent}
+}
 :focus-visible{outline:3px solid var(--cor);outline-offset:2px}
 </style>
 <header class="top">
@@ -326,6 +344,19 @@ tr:last-child td{border-bottom:0}
 .lim small{font-size:.5em;margin-top:4px}
 .lawbox{border:2px solid var(--cor);border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--cor) 8%,transparent);text-align:start;font-size:14px}
 .lawbox b{color:var(--corb)}
+.ttw{overflow-x:auto}.ttb{width:100%;min-width:560px;border-collapse:separate;border-spacing:3px;table-layout:fixed;font-variant-numeric:tabular-nums}
+.ttb caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ttb th{background:var(--b);color:#fff;font:700 15px "Readex Pro",sans-serif;height:40px;border-radius:8px;text-align:center}
+.ttb th.td0{width:92px;background:var(--soft);color:var(--ink);font:600 14px "IBM Plex Sans Arabic",sans-serif}
+.ttb td{height:52px;text-align:center;border-radius:8px;background:var(--soft);font:700 16px "Readex Pro",sans-serif}
+.ttb td.ts{background:color-mix(in srgb,var(--sc) 16%,var(--card));color:var(--sc);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--sc) 45%,transparent)}
+.ttb td.tx{background:repeating-linear-gradient(45deg,var(--soft),var(--soft) 5px,transparent 5px,transparent 10px)}
+.ttb .tb{width:24px;background:color-mix(in srgb,var(--cor) 22%,var(--card));padding:0}.ttb th.tb{background:var(--cor);color:var(--deep)}
+.ttb th.tb span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 9px "IBM Plex Sans Arabic",sans-serif;display:inline-block;line-height:1.1;max-height:66px}
+.ttb thead th.tb{height:70px}
+.ttl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:12px}.tlg{display:inline-flex;align-items:center;gap:6px;font-size:14px}.tlg i{width:14px;height:14px;border-radius:4px;background:color-mix(in srgb,var(--sc) 20%,var(--card));border:1.5px solid var(--sc)}.tlg b{color:var(--sc)}
+.ttm{display:none}.ttb tr.tbr td{height:22px;font:600 11px "IBM Plex Sans Arabic",sans-serif;background:color-mix(in srgb,var(--cor) 22%,var(--card));color:var(--ink)}
+@media(max-width:600px){.ttd{display:none}.ttm{display:table;min-width:0;border-spacing:3px}.ttm th.td0{width:44px}.ttm th{font-size:12px;height:36px}.ttm td{height:42px;font-size:13px}}
 .teach{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
 .tc{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .av{flex:none;width:50px;height:50px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font:700 17px "Readex Pro";direction:ltr}
@@ -397,6 +428,7 @@ const ic=n=>n=='uae'?FLAG:`<svg class='ico' viewBox='0 0 24 24' aria-hidden='tru
 const SEC=[
 ['identity','π','lead','هوية القسم','Department identity','target'],
 ['team','∑','lead','المعلمون والشعب','Teachers & sections','grp'],
+['timetables','⊞','lead','جداول المعلمين','Teacher timetables','cal'],
 ['agenda','±','lead','أجندة القسم','Department agenda','cal'],
 ['meetings','≡','lead','اجتماعات القسم','Meetings','clip'],
 ['workshops','Δ','lead','الورش التدريبية','Workshops','board'],
@@ -416,11 +448,12 @@ const SEC=[
 ['checklist','✓','quality','قائمة جودة الحصة','Lesson checklist','check']];
 document.getElementById('pt').innerHTML=SEC.map((s,i)=>`<a class="el" href="#${s[0]}" style="--c:var(${CAT[s[2]][0]})"><span class="n">${i+1}</span><span class="ei">${ic(s[5])}</span><span class="s">${s[1]}</span><span class="t">${B(s[3],s[4])}</span></a>`).join('');
 document.getElementById('lg').innerHTML=Object.values(CAT).map(c=>`<span style="--c:var(${c[0]})"><b></b>${B(c[1],c[2])}</span>`).join('');
-document.getElementById('nav').innerHTML=`<a href="#home" data-id="home">${B('الرئيسية','Home')}</a>`+SEC.map(s=>`<a href="#${s[0]}" data-id="${s[0]}">${B(s[3],s[4])}</a>`).join('');
+const CHV="<svg viewBox='0 0 12 12' aria-hidden='true'><path d='M2 4l4 4 4-4' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'/></svg>";
+document.getElementById('nav').innerHTML=`<button class="navt" type="button" aria-expanded="false" aria-controls="navg"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M4 7h16M4 12h16M4 17h16' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg>${B('الأقسام','Sections')}<span class="cur" id="navcur"></span></button><div class="navg" id="navg"><a class="nh" href="#home" data-id="home">${B('الرئيسية','Home')}</a>`+['lead','plan','assess','support','quality','init'].map(k=>{const it=SEC.filter(s=>s[2]==k);return it.length?`<div class="dd" data-g="${k}"><button class="ddb" type="button" aria-expanded="false">${B(CAT[k][1],CAT[k][2])}${CHV}</button><div class="ddm">${it.map(s=>`<a href="#${s[0]}" data-id="${s[0]}"><i>${s[1]}</i>${B(s[3],s[4])}</a>`).join('')}</div></div>`:''}).join('')+'</div>';
 
 /* banner art: math motifs */
 const MOT={plan:"<path d='M30 170 C90 40 150 40 190 120 S280 200 340 60' fill='none' stroke='#fff' stroke-opacity='.35' stroke-width='2'/>",lead:"<path d='M40 180L120 60L200 180Z' fill='none' stroke='#fff' stroke-opacity='.3' stroke-width='2'/><path d='M120 60V180' stroke='#fff' stroke-opacity='.2' stroke-dasharray='4 5'/>",assess:"<circle cx='110' cy='120' r='62' fill='none' stroke='#fff' stroke-opacity='.25' stroke-width='14' stroke-dasharray='160 400'/>",support:"<path d='M40 190h70v-40h70v-40h70v-40' fill='none' stroke='#fff' stroke-opacity='.3' stroke-width='2'/>",quality:"<rect x='50' y='60' width='120' height='120' rx='8' fill='none' stroke='#fff' stroke-opacity='.25' stroke-width='2' transform='rotate(12 110 120)'/>",init:"<path d='M60 180 Q120 40 180 110 T300 60' fill='none' stroke='#fff' stroke-opacity='.3' stroke-width='2' stroke-dasharray='6 6'/>"};
-const SFL={identity:['star','target','grp'],team:['grp','sigma','usercheck'],agenda:['cal','target','refresh'],meetings:['clip','check','bulb'],workshops:['bulb','pair','clock'],routine:['bulb','pair','ticket'],strategies:['pair','puzzle','hash'],planning:['layers','book','cloud'],assessment:['pie','check','cal'],data:['chart','xls','target'],progress:['target','check','usercheck'],support:['star','refresh','pair'],sen:['heart','book','layers'],parents:['house','heart','shield'],quality:['folder','tag','check'],initiatives:['leaf','chip','trophy'],environment:['calc','ruler','graph'],library:['doc','folder','cloud'],checklist:['star','eye','shield']};
+const SFL={identity:['star','target','grp'],team:['grp','sigma','usercheck'],timetables:['cal','clock','dl'],agenda:['cal','target','refresh'],meetings:['clip','check','bulb'],workshops:['bulb','pair','clock'],routine:['bulb','pair','ticket'],strategies:['pair','puzzle','hash'],planning:['layers','book','cloud'],assessment:['pie','check','cal'],data:['chart','xls','target'],progress:['target','check','usercheck'],support:['star','refresh','pair'],sen:['heart','book','layers'],parents:['house','heart','shield'],quality:['folder','tag','check'],initiatives:['leaf','chip','trophy'],environment:['calc','ruler','graph'],library:['doc','folder','cloud'],checklist:['star','eye','shield']};
 const ART=(s)=>{const f=SFL[s[0]]||[];return `<svg class='bart' viewBox='0 0 360 220' aria-hidden='true'><g stroke='#fff' stroke-opacity='.07'>${[40,80,120,160,200].map(y=>`<path d='M0 ${y}H360'/>`).join('')}${[40,80,120,160,200,240,280,320].map(x=>`<path d='M${x} 0V220'/>`).join('')}</g>${MOT[s[2]]}<circle cx='220' cy='110' r='66' fill='#fff' fill-opacity='.14' stroke='#fff' stroke-opacity='.4'/><circle cx='220' cy='110' r='48' fill='#fff' fill-opacity='.1'/><text x='220' y='132' text-anchor='middle' font-family='Readex Pro,sans-serif' font-weight='700' font-size='58' fill='#fff' fill-opacity='.95'>${s[1]}</text>${f.map((n,j)=>{const p=[[110,40],[330,95],[285,192]][j];return `<g class='flo' style='animation-delay:${j*-1.7}s'><circle cx='${p[0]}' cy='${p[1]}' r='22' fill='${j==1?'#e3c690':'#fff'}'/><g transform='translate(${p[0]-12} ${p[1]-12})' style='fill:none;stroke:${j==1?'#3b0a17':BC[s[2]]}' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'>${ICO[n]}</g></g>`}).join('')}<circle cx='338' cy='150' r='5' fill='#e3c690'/></svg>`};
 const BAN=(s,i,la,le)=>`<div class='ban' style='--bc:${BC[s[2]]}'><div><div class='bsym'>${s[1]}<small>${i+1}</small></div><h2>${B2(s[3],s[4])}</h2><p>${B(la,le)}</p></div>${ART(s)}</div>`;
 const FLOW=(a,col)=>`<div class='fl'>${a.map(x=>`<div class='fs' style='--fc:var(${col})'><span class='fi'>${ic(x[0])}</span><b>${B(x[1],x[2])}</b>${x[3]?`<small>${B(x[3],x[4])}</small>`:''}</div>`).join('')}</div>`;
@@ -592,6 +625,31 @@ ${FLOW([['eye','نرصد','Capture','عينة ممثلة لا كل شيء','A re
 H.initiatives=sec('initiatives','مبادرات تخدم الطالب والهوية الوطنية وجودة الحياة.','Initiatives serving students, national identity and wellbeing.',
 `<div class="grid">${card('wind','جودة الحياة بالذكاء الاصطناعي','AI and wellbeing','مبادرة لكل صف من 9 إلى 12، يطبّقها كل معلم مع شعبة واحدة، مثل «تنفّس بإيقاع».','One initiative per grade, 9–12, each teacher with one section, such as “Breathe in Rhythm”.')}${card('uae','الميثاق الوطني للتعليم','National Charter for Education','شرائح وأنشطة لقيم الميثاق وسماته ومهاراته داخل حصة الرياضيات.','Slides and activities for the charter’s values, traits and skills inside math lessons.')}${card('mag','مجلة حائط الرياضيات','Math wall magazine','مجلة شهرية لجناح الصف الحادي عشر بمعلومات وأعمال الطلبة.','A monthly magazine for the Grade 11 wing with facts and student work.')}${card('chip','الاختبارات التفاعلية','Interactive practice exams','اختبارات تدريبية لكل صف تحت رابط واحد، بنموذج جديد في كل محاولة.','Practice exams for every grade under one link, a new form each attempt.')}${card('book','هياكل الامتحانات','Exam structure booklets','كتيّبات أسئلة وإجابات لهياكل كل الصفوف، للطلبة وأولياء الأمور.','Question and answer booklets for every grade’s exam structure, for students and parents.')}${card('pair','الزيارات المتبادلة','Peer visits','جدول زيارات بين معلمي القسم ونماذج ملاحظة في مجلد كل معلم.','A peer-visit schedule and observation forms in each teacher’s folder.')}</div>`);
 
+/* 2b timetables (Term 2) */
+const TT={"Ayman AL-Tarawneh":{"Mon":["","10G4","11A1","11A1","","10G4","10G3",""],"Tue":["","","","11A1","","10G4","10G3","11A1"],"Wed":["10G3","","11A1","10G4","10G3","","10G4",""],"Thu":["10G4","10G3","10G4","","10G3","11A1","",""],"Fri":["","","11A1","10G3","","","",""]},"Samir Mohammed":{"Mon":["9G3","","9G1","9G4","9G4","9G1","","9G3"],"Tue":["9G4","","9G3","9G2","","9G2","9G4","9G1"],"Wed":["9G1","9G1","9G2","9G2","","9G4","9G3",""],"Thu":["","9G1","9G4","","9G3","9G2","9G3","9G2"],"Fri":["9G1","9G3","9G2","9G4","","","",""]},"Ahmed Abdelkader":{"Mon":["9G6","","9A1","","9G5","9G6","","9A1"],"Tue":["9G6","9G6","","9G5","9A1","9G5","","9A1"],"Wed":["","9A1","9A1","","9G5","9G6","","9G5"],"Thu":["","","","","9G6","","9G5","9A1"],"Fri":["9G6","9G5","","","","","",""]},"Ahmad Alommari":{"Mon":["9G9","","9G7","","9G8","9G8","9G7","9G9"],"Tue":["","9G7","9G8","","11G1","9G7","9G8","11G1"],"Wed":["9G9","11G1","9G7","","9G9","11G1","9G7",""],"Thu":["9G8","9G9","","","9G8","9G7","11G1","9G9"],"Fri":["11G1","11G1","9G8","9G9","","","",""]},"Mohammed Alsakkaf":{"Mon":["10G1","","10G8","10G2","10G9","","10G1","10G8"],"Tue":["10G1","10G9","","10G2","10G8","10G2","10G1",""],"Wed":["10G2","10G9","10G2","","","10G9","10G1","10G8"],"Thu":["10G9","","10G8","10G9","10G8","","10G2","10G1"],"Fri":["10G2","10G1","10G8","10G9","","","",""]},"Mohammad Hamdoni":{"Mon":["10G7","","10G6","10A1","10G5","","10G5","10A1"],"Tue":["10G5","10G7","","10A1","10G7","10G6","","10A1"],"Wed":["10G6","10A1","10G5","","","10G7","10G7","10G6"],"Thu":["10G5","10G7","10G6","","10G6","10A1","10G5",""],"Fri":["10A1","10G5","10G6","10G7","","","",""]},"Raman Khatwal":{"Mon":["11G5","","11G5","11G2","","11G4","11G4","11G2"],"Tue":["11G4","11G5","11G3","11G5","","11G2","11G3",""],"Wed":["11G3","11G2","","11G5","11G4","","11G3","11G4"],"Thu":["11G5","11G5","","11G2","11G3","","11G4","11G4"],"Fri":["11G3","11G2","11G3","11G2","","","",""]},"Medhat Sayed":{"Mon":["","","12A1","12A2","","","12A1","12G1"],"Tue":["12A2","12A1","","12G1","","","12G1","12A2"],"Wed":["12A2","12G1","","12A1","12A2","12G1","",""],"Thu":["12A1","12A2","","12A1","12G1","12A2","12G1",""],"Fri":["12A1","","","","","","",""]},"Mina Fali Kirolos":{"Mon":["12G2","","12G3","12G4","","12G4","",""],"Tue":["","12G2","","12G3","","12G3","","12G4"],"Wed":["12G2","","12G3","12G3","","12G4","","12G2"],"Thu":["12G4","","12G2","12G4","","12G3","","12G2"],"Fri":["12G3","12G2","12G4","","","","",""]}};
+const TTF=n=>n=='Raman Khatwal'?'Timetable - Raman Khatwal - Term 2.pdf':'جدول الحصص - '+n+' - الفصل الثاني.pdf';
+const TTALL='جداول حصص معلمي الرياضيات - الفصل الثاني';
+const TDAY=[['Mon','الاثنين','Monday'],['Tue','الثلاثاء','Tuesday'],['Wed','الأربعاء','Wednesday'],['Thu','الخميس','Thursday'],['Fri','الجمعة','Friday']];
+const TVAR=['--c1','--c3','--c2','--c5'];
+const ttCount=n=>Object.values(TT[n]).flat().filter(Boolean).length;
+const ttTable=n=>{const t=TEACH.find(x=>x[0]==n),cv={};t[1].forEach((s,i)=>cv[s]=TVAR[i]);
+ const brk=(a,e)=>`<th class="tb" scope="col"><span>${B(a,e)}</span></th>`;
+ const head=`<tr><th scope="col" class="td0">${B('اليوم','Day')}</th>`+[1,2].map(p=>`<th scope="col">${p}</th>`).join('')+brk('استراحة 9','Break G9')+`<th scope="col">3</th>`+brk('استراحة 10','Break G10')+`<th scope="col">4</th>`+brk('استراحة 11–12','Break G11–12')+[5,6].map(p=>`<th scope="col">${p}</th>`).join('')+brk('الصلاة','Prayer')+[7,8].map(p=>`<th scope="col">${p}</th>`).join('')+'</tr>';
+ const cell=(d,p)=>{const v=TT[n][d][p];if(d=='Fri'&&p>=4)return '<td class="tx"></td>';return v?`<td class="ts" style="--sc:var(${cv[v]})">${v}</td>`:'<td></td>'};
+ const body=TDAY.map(d=>`<tr><th scope="row" class="td0">${B(d[1],d[2])}</th>${cell(d[0],0)}${cell(d[0],1)}<td class="tb"></td>${cell(d[0],2)}<td class="tb"></td>${cell(d[0],3)}<td class="tb"></td>${cell(d[0],4)}${cell(d[0],5)}<td class="tb"></td>${cell(d[0],6)}${cell(d[0],7)}</tr>`).join('');
+ const cnt={};Object.values(TT[n]).flat().filter(Boolean).forEach(v=>cnt[v]=(cnt[v]||0)+1);
+ const mob=`<table class="ttb ttm" dir="ltr"><caption>${B('جدول '+n+' الأسبوعي','Weekly timetable of '+n)}</caption><thead><tr><th scope="col" class="td0">${B('الحصة','Period')}</th>${TDAY.map(d=>`<th scope="col">${B(d[1],d[2].slice(0,3))}</th>`).join('')}</tr></thead><tbody>${[0,1,2,3,4,5,6,7].map(p=>`<tr><th scope="row" class="td0">${p+1}</th>${TDAY.map(d=>cell(d[0],p)).join('')}</tr>`+(p==1?`<tr class="tbr"><td colspan="6">${B('استراحة الصف 9','Break · Grade 9')}</td></tr>`:p==2?`<tr class="tbr"><td colspan="6">${B('استراحة الصف 10','Break · Grade 10')}</td></tr>`:p==3?`<tr class="tbr"><td colspan="6">${B('استراحة الصفين 11 و12','Break · Grades 11–12')}</td></tr>`:p==5?`<tr class="tbr"><td colspan="6">${B('وقت الصلاة','Prayer time')}</td></tr>`:'')).join('')}</tbody></table>`;
+ return `<div class="ttw"><table class="ttb ttd" dir="ltr"><caption>${B('جدول '+n+' الأسبوعي','Weekly timetable of '+n)}</caption><thead>${head}</thead><tbody>${body}</tbody></table>${mob}</div>
+<div class="ttl"><span class="pill" style="margin:0">${B('النصاب: '+ttCount(n)+' حصة أسبوعياً','Load: '+ttCount(n)+' periods / week')}</span>${t[1].map(s=>`<span class="tlg" style="--sc:var(${cv[s]})"><i></i><b dir="ltr">${s}</b> ${B(cnt[s]+' حصص',cnt[s]+' periods')}</span>`).join('')}</div>
+<div class="wdl"><a class="dbtn" href="templates/${encodeURIComponent(TTF(n))}" download="${TTF(n)}">${ic('dl')}${B('تحميل جدول <bdi>'+n+'</bdi> (PDF)','Download <bdi>'+n+'</bdi>’s timetable (PDF)')}</a></div>`};
+H.timetables=sec('timetables','جدول حصص كل معلم رياضيات للفصل الدراسي الثاني 2026–2027 كما في الجدول المدرسي المعتمد. اختر اسم المعلم لعرض جدوله وتحميله.','Each math teacher’s timetable for Term 2, 2026–2027, from the official school timetable. Choose a teacher to view and download.',
+`<p class="note" style="margin-top:0">${B('الفصل الدراسي الثاني 2026–2027 · الجمعة أربع حصص فقط · الاستراحة حسب الصف.','Term 2, 2026–2027 · Fridays have four periods · breaks depend on the grade.')}</p>
+<div class="kf" id="ttk" role="tablist" aria-label="Teachers">${TEACH.map((t,i)=>`<button class="chip${i?'':' on'}" type="button" role="tab" aria-selected="${!i}" data-n="${t[0]}">${t[0]} <small class="num" style="opacity:.75">· ${ttCount(t[0])}</small></button>`).join('')}</div>
+<div class="card" id="ttv" style="padding:14px">${ttTable(TEACH[0][0])}</div>
+<h3 class="h3x">${B2('كل الجداول في ملف واحد','All timetables in one file')}</h3>
+<div class="wdl"><a class="dbtn" href="templates/${encodeURIComponent(TTALL+'.pdf')}" download="${TTALL}.pdf">${ic('doc')}${B('كل الجداول PDF (ملخص النصاب + صفحة لكل معلم)','All timetables PDF (load summary + one page per teacher)')}</a><a class="dbtn alt2" href="templates/${encodeURIComponent(TTALL+'.xlsx')}" download="${TTALL}.xlsx">${ic('xls')}${B('كل الجداول Excel','All timetables Excel')}</a></div>
+<p class="note">${B('الجداول متاحة أيضاً في «تحميل النماذج» تحت تصنيف «جداول المعلمين».','The timetables are also in “Download templates” under “Teacher timetables”.')}</p>`);
+
 /* 14 environment */
 H.environment=sec('environment','صف رياضيات منظّم يحتفي بأعمال الطلبة، وأدوات حاضرة في كل حصة.','An organised math classroom that celebrates student work, with tools ready in every lesson.',
 `<div class="cons" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));--cb:var(--c6);margin-bottom:8px">${[['calc','آلات حاسبة','Calculators'],['ruler','أدوات هندسية','Geometry sets'],['board','سبورات صغيرة','Mini whiteboards'],['graph','GeoGebra وDesmos','GeoGebra & Desmos'],['hand','بطاقة الكف للأدوار','Group-roles hand card'],['mag','جدار الرياضيات','Math wall']].map(c=>`<div><span>${ic(c[0])}</span>${B(c[1],c[2])}</div>`).join('')}</div>
@@ -599,6 +657,17 @@ H.environment=sec('environment','صف رياضيات منظّم يحتفي بأ�
 
 /* 15 library */
 const DL=[
+['tt_all_pdf','جداول حصص معلمي الرياضيات (كل المعلمين)','Math teachers’ timetables (all teachers)','الفصل الثاني: ملخص النصاب وصفحة لكل معلم','Term 2: load summary and one page per teacher','PDF','tt','جداول حصص معلمي الرياضيات - الفصل الثاني.pdf'],
+['tt_all_xls','جداول حصص معلمي الرياضيات (كل المعلمين)','Math teachers’ timetables (all teachers)','الفصل الثاني: ورقة ملخص وورقة لكل معلم','Term 2: summary sheet and one sheet per teacher','Excel','tt','جداول حصص معلمي الرياضيات - الفصل الثاني.xlsx'],
+['tt_altarawneh','جدول الحصص – Ayman AL-Tarawneh','Timetable – Ayman AL-Tarawneh','الفصل الثاني 2026–2027 · 21 حصة أسبوعياً','Term 2, 2026–2027 · 21 periods / week','PDF','tt','جدول الحصص - Ayman AL-Tarawneh - الفصل الثاني.pdf'],
+['tt_mohammed','جدول الحصص – Samir Mohammed','Timetable – Samir Mohammed','الفصل الثاني 2026–2027 · 28 حصة أسبوعياً','Term 2, 2026–2027 · 28 periods / week','PDF','tt','جدول الحصص - Samir Mohammed - الفصل الثاني.pdf'],
+['tt_abdelkader','جدول الحصص – Ahmed Abdelkader','Timetable – Ahmed Abdelkader','الفصل الثاني 2026–2027 · 21 حصة أسبوعياً','Term 2, 2026–2027 · 21 periods / week','PDF','tt','جدول الحصص - Ahmed Abdelkader - الفصل الثاني.pdf'],
+['tt_alommari','جدول الحصص – Ahmad Alommari','Timetable – Ahmad Alommari','الفصل الثاني 2026–2027 · 28 حصة أسبوعياً','Term 2, 2026–2027 · 28 periods / week','PDF','tt','جدول الحصص - Ahmad Alommari - الفصل الثاني.pdf'],
+['tt_alsakkaf','جدول الحصص – Mohammed Alsakkaf','Timetable – Mohammed Alsakkaf','الفصل الثاني 2026–2027 · 28 حصة أسبوعياً','Term 2, 2026–2027 · 28 periods / week','PDF','tt','جدول الحصص - Mohammed Alsakkaf - الفصل الثاني.pdf'],
+['tt_hamdoni','جدول الحصص – Mohammad Hamdoni','Timetable – Mohammad Hamdoni','الفصل الثاني 2026–2027 · 28 حصة أسبوعياً','Term 2, 2026–2027 · 28 periods / week','PDF','tt','جدول الحصص - Mohammad Hamdoni - الفصل الثاني.pdf'],
+['tt_khatwal','جدول الحصص – Raman Khatwal','Timetable – Raman Khatwal','الفصل الثاني 2026–2027 · 28 حصة أسبوعياً','Term 2, 2026–2027 · 28 periods / week','PDF','tt','Timetable - Raman Khatwal - Term 2.pdf'],
+['tt_sayed','جدول الحصص – Medhat Sayed','Timetable – Medhat Sayed','الفصل الثاني 2026–2027 · 21 حصة أسبوعياً','Term 2, 2026–2027 · 21 periods / week','PDF','tt','جدول الحصص - Medhat Sayed - الفصل الثاني.pdf'],
+['tt_kirolos','جدول الحصص – Mina Fali Kirolos','Timetable – Mina Fali Kirolos','الفصل الثاني 2026–2027 · 21 حصة أسبوعياً','Term 2, 2026–2027 · 21 periods / week','PDF','tt','جدول الحصص - Mina Fali Kirolos - الفصل الثاني.pdf'],
 ['lp_ar','خطة الدرس الأسبوعية','Weekly lesson plan','عربي – للصفين 9 و10 العام','Arabic – Grades 9–10 General','Word','plan','خطة الدرس الأسبوعية - عربي.docx'],
 ['lp_en','خطة الدرس الأسبوعية','Weekly lesson plan','إنجليزي – للمتقدم و11–12','English – Advanced and 11–12','Word','plan','Weekly Lesson Plan - English.docx'],
 ['ws_ar','ورقة العمل المتمايزة','Differentiated worksheet','عربي – 3 تأسيسي · 2 أساسي · 1 تحدٍّ','Arabic – 3 support · 2 core · 1 challenge','Word','plan','ورقة عمل متمايزة - عربي.docx'],
@@ -627,7 +696,7 @@ const DL=[
 ['s_lk','ربط واعتماد حزمة الدرس – نموذج موحد','Lesson package link & approval – school template','الخطة والعرض وورقة العمل برمز وأهداف واحدة، يوقعها المنسق','Plan, PPT and worksheet share one code and objectives, signed by the coordinator','Word','school','ربط واعتماد حزمة الدرس - نموذج موحد.docx'],
 ['s_kpi','أداة رصد مؤشرات أداء القسم – نموذج موحد','Department KPI tracking tool – school template','10 مجالات، رصد لكل معلم في الفصول الثلاثة ولوحة متابعة تلقائية','10 domains, per-teacher checks for 3 terms, automatic dashboard','Excel','school','أداة رصد مؤشرات أداء القسم - نموذج موحد.xlsx']];
 const FT={Word:['#2b579a','W'],Excel:['#1d6f42','X'],PDF:['#c0392b','PDF'],PowerPoint:['#c4471c','P'],HTML:['#7a1f35','&lt;/&gt;']};
-const DLF={all:['الكل','All'],school:['نماذج المدرسة الموحدة','School-wide templates'],plan:['التخطيط والتدريس','Planning & teaching'],lead:['الاجتماعات','Meetings'],parents:['أولياء الأمور','Parents']};
+const DLF={all:['الكل','All'],school:['نماذج المدرسة الموحدة','School-wide templates'],plan:['التخطيط والتدريس','Planning & teaching'],lead:['الاجتماعات','Meetings'],parents:['أولياء الأمور','Parents'],tt:['جداول المعلمين','Teacher timetables']};
 const OT=[['تذكرة الخروج الإلكترونية','E-exit ticket','Microsoft Forms / LMS'],['التراكر الأكاديمي','Academic tracker','Excel · OneDrive'],['متتبع الدعم الأكاديمي','Academic Support Tracker','Excel · OneDrive'],['نموذج الزيارة الصفية','Observation form','Word'],['خطة الدعم والتدخل السريع','Support & quick intervention plans','Word'],['روزنامة الاختبارات','Exam calendar','Timetable page']];
 H.library=sec('library','أحدث النماذج المعتمدة في القسم، فارغة وجاهزة للتعبئة. اضغط «تحميل» لحفظ الملف.','The latest approved department templates, blank and ready to fill. Press Download to save a file.',
 `<div class="kf" id="df">${Object.entries(DLF).map(([k,v],i)=>`<button class="chip${i?'':' on'}" data-k="${k}" type="button">${B(v[0],v[1])}</button>`).join('')}</div>
@@ -660,6 +729,9 @@ df.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;d
 const MIME='application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 const toBlob=b64=>{const s=atob(b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type:MIME})};
 document.getElementById('dlg').addEventListener('click',e=>{const btn=e.target.closest('.dbtn');if(!btn)return;const d=DL[+btn.dataset.i];const a=document.createElement('a');a.href='templates/'+encodeURIComponent(d[7]);a.download=d[7];document.body.appendChild(a);a.click();a.remove();btn.classList.add('ok');dnote.innerHTML=B('تم تحميل: ','Downloaded: ')+esc(d[7])});
+
+/* timetables */
+const ttk=document.getElementById('ttk');ttk.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;ttk.querySelectorAll('.chip').forEach(c=>{c.classList.toggle('on',c===b);c.setAttribute('aria-selected',c===b)});document.getElementById('ttv').innerHTML=ttTable(b.dataset.n)});
 
 /* checklist */
 const boxes=CK.map((k,i)=>document.getElementById('ck'+i));let sv=[];try{sv=JSON.parse(localStorage.getItem('math-ck')||'[]')}catch(e){}
@@ -787,8 +859,16 @@ async function applyTerm(){let P={};try{P=await (await fetch(`data/${TERM}/publi
  document.querySelectorAll('.termname').forEach(x=>{const t=window.__TERMS.terms.find(y=>y.id==TERM);x.textContent=t?(root.lang=='ar'?t.ar:t.en):''});
  if(document.getElementById('progress').classList.contains('show'))renderProgress()}
 /* router */
-const navEl=document.getElementById('nav'),links=[...navEl.querySelectorAll('a')];
-function mark(id){links.forEach(a=>{const on=a.dataset.id==id;a.classList.toggle('on',on);if(on){const nr=navEl.getBoundingClientRect(),ar=a.getBoundingClientRect();if(ar.left<nr.left||ar.right>nr.right)navEl.scrollBy({left:(ar.left+ar.width/2)-(nr.left+nr.width/2),behavior:'smooth'})}})}
+const navEl=document.getElementById('nav'),links=[...navEl.querySelectorAll('a[data-id]')],dds=[...navEl.querySelectorAll('.dd')],navt=navEl.querySelector('.navt');
+const closeDD=x=>dds.forEach(d=>{if(d!==x){d.classList.remove('open');d.querySelector('.ddb').setAttribute('aria-expanded','false')}});
+const setMob=o=>{navEl.classList.toggle('open',o);navt.setAttribute('aria-expanded',o)};
+dds.forEach(d=>{const b=d.querySelector('.ddb');b.addEventListener('click',e=>{e.stopPropagation();const o=!d.classList.contains('open');closeDD(d);d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})});
+navt.addEventListener('click',e=>{e.stopPropagation();setMob(!navEl.classList.contains('open'))});
+navEl.addEventListener('click',e=>{if(e.target.closest('a')){closeDD();setMob(false)}});
+document.addEventListener('click',e=>{if(!navEl.contains(e.target)){closeDD();setMob(false)}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){const o=dds.find(d=>d.classList.contains('open'));closeDD();setMob(false);if(o)o.querySelector('.ddb').focus()}});
+function mark(id){links.forEach(a=>a.classList.toggle('on',a.dataset.id==id));dds.forEach(d=>d.classList.toggle('on',!!d.querySelector(`a[data-id="${id}"]`)));
+ const s=SEC.find(x=>x[0]==id);document.getElementById('navcur').innerHTML=s?'· '+B(s[3],s[4]):''}
 function route(id){const t=id&&id!='home'?document.getElementById(id):null,ok=t&&t.classList.contains('sec');
  document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('show',s===t&&ok));document.body.classList.toggle('view',!!ok);
  mark(ok?id:'home');window.scrollTo(0,0);if(ok)anim(t);if(ok&&id=='progress')renderProgress();
