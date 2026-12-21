@@ -14,3 +14,8 @@ Department-level reading of results shown in «البيانات والتحليل
 }
 ```
 `templates/` holds the school-wide unified templates (same look in every department, adapted for mathematics) and the parent-report kit.
+
+## «تحميل كل النماذج» (download all)
+The library has one button that downloads every template as a ZIP (or only the current filter's templates).
+The ZIPs live in `templates/zips/<category>.zip`. After adding, removing or changing a file in `templates/`
+or a row in the `DL` list of `index.html`, rebuild them: `python3 tools/make_zips.py`.
