@@ -405,6 +405,7 @@ tr:last-child td{border-bottom:0}
 .dt h3{font-size:16px;color:var(--bd);margin:0}
 .dt p{margin:4px 0 0;font-size:13.5px;color:var(--mut)}
 .dbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:99px;border:0;background:var(--b);color:#fff;font:600 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;white-space:nowrap}
+.dall{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}.dbtn.big{background:var(--deep);min-height:48px;padding:0 22px;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.18)}#dallc{font-size:13px;opacity:.8}
 .dbtn:hover{filter:brightness(1.12)}.dbtn svg{width:18px;height:18px}.dbtn.ok{background:var(--c6)}
 @media(max-width:440px){.dl{grid-template-columns:44px minmax(0,1fr)}.dbtn{grid-column:1/-1;justify-content:center}}
 .sev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -725,6 +726,7 @@ const DLF={all:['الكل','All'],school:['نماذج المدرسة الموح�
 const OT=[['تذكرة الخروج الإلكترونية','E-exit ticket','Microsoft Forms / LMS'],['التراكر الأكاديمي','Academic tracker','Excel · OneDrive'],['متتبع الدعم الأكاديمي','Academic Support Tracker','Excel · OneDrive'],['نموذج الزيارة الصفية','Observation form','Word'],['خطة الدعم والتدخل السريع','Support & quick intervention plans','Word'],['روزنامة الاختبارات','Exam calendar','Timetable page']];
 H.library=sec('library','أحدث النماذج المعتمدة في القسم، فارغة وجاهزة للتعبئة. اضغط «تحميل» لحفظ الملف.','The latest approved department templates, blank and ready to fill. Press Download to save a file.',
 `<div class="kf" id="df">${Object.entries(DLF).map(([k,v],i)=>`<button class="chip${i?'':' on'}" data-k="${k}" type="button">${B(v[0],v[1])}</button>`).join('')}</div>
+<div class="dall"><button class="dbtn big" type="button" id="dall"></button><span id="dallc"></span></div>
 <div class="dlg" id="dlg">${DL.map((d,i)=>`<div class="dl" data-k="${d[6]}"><div class="ft" style="--fc:${FT[d[5]][0]}">${FT[d[5]][1]}</div><div class="dt"><h3>${B(d[1],d[2])}</h3><p>${B(d[3],d[4])}</p></div><button class="dbtn" type="button" data-i="${i}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${B('تحميل','Download')}</button></div>`).join('')}</div>
 <p class="note" id="dnote">${B('نماذج المدرسة الموحدة بنفس الشكل في كل الأقسام، مواءمة للرياضيات. آخر تحديث: ديسمبر 2026.','School-wide templates share one look across departments, adapted for mathematics. Last updated: December 2026.')}</p>
 <h3 class="h3x">${B2('أدوات أخرى يستخدمها القسم','Other department tools')}</h3>
@@ -750,9 +752,15 @@ rt.addEventListener('click',e=>{const b=e.target.closest('.rs');if(b)showR(+b.da
 
 /* downloads */
 const df=document.getElementById('df'),dnote=document.getElementById('dnote');
-df.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;df.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));const k=b.dataset.k;document.querySelectorAll('#dlg .dl').forEach(r=>r.style.display=k=='all'||r.dataset.k==k?'':'none')});
+df.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;df.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));const k=b.dataset.k;document.querySelectorAll('#dlg .dl').forEach(r=>r.style.display=k=='all'||r.dataset.k==k?'':'none');setAll(k)});
 const MIME='application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 const toBlob=b64=>{const s=atob(b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type:MIME})};
+/* download all (ZIP per filter, built by tools/make_zips.py) */
+const dall=document.getElementById('dall'),dallc=document.getElementById('dallc');let dk='all';
+const zipName=k=>(k=='all'?'نماذج قسم الرياضيات - كل النماذج':'نماذج قسم الرياضيات - '+DLF[k][0])+'.zip';
+const setAll=k=>{dk=k;const n=DL.filter(d=>k=='all'||d[6]==k).length;dall.classList.remove('ok');dall.innerHTML=ic('dl')+(k=='all'?B('تحميل كل النماذج مرة واحدة (ZIP)','Download all templates at once (ZIP)'):B('تحميل كل نماذج «'+DLF[k][0]+'» مرة واحدة (ZIP)','Download all: '+DLF[k][1]+' (ZIP)'));dallc.innerHTML=B('<bdi>'+n+'</bdi> ملف في ملف مضغوط واحد','<bdi>'+n+'</bdi> files in one ZIP')};
+setAll('all');
+dall.addEventListener('click',()=>{const a=document.createElement('a');a.href='templates/zips/'+dk+'.zip';a.download=zipName(dk);document.body.appendChild(a);a.click();a.remove();dall.classList.add('ok');dnote.innerHTML=B('تم تحميل: ','Downloaded: ')+esc(zipName(dk))});
 document.getElementById('dlg').addEventListener('click',e=>{const btn=e.target.closest('.dbtn');if(!btn)return;const d=DL[+btn.dataset.i];const a=document.createElement('a');a.href='templates/'+encodeURIComponent(d[7]);a.download=d[7];document.body.appendChild(a);a.click();a.remove();btn.classList.add('ok');dnote.innerHTML=B('تم تحميل: ','Downloaded: ')+esc(d[7])});
 
 /* timetables */
