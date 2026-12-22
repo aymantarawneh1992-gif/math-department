@@ -265,7 +265,7 @@ tr:last-child td{border-bottom:0}
 .hm .h{font-size:11.5px;font-weight:600;color:var(--mut);text-align:center;line-height:1.25}
 .hm .nm{font-size:13px;font-weight:600;direction:ltr;text-align:start}
 .hm i{display:grid;place-items:center;height:34px;border-radius:8px;font-style:normal;font-weight:700}
-.hm i.y1{background:#dff0e3;color:#1e6b34}.hm i.y0{background:#fbe3e1;color:#b3261e}.hm i.yx{background:var(--soft);color:var(--mut)}
+.hm i.y1{background:#dff0e3;color:#1e6b34}.hm i.y0{background:#fbe3e1;color:#b3261e}.hm i.yx{background:var(--soft);color:var(--mut)}.hm i.yp{background:#fff0cf;color:#8a5a00;font-size:11px}
 .hm .pc{font:700 14px "Readex Pro";text-align:center}
 .trend{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:10px;border-bottom:2px solid var(--line)}
 .trend div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
@@ -276,6 +276,7 @@ tr:last-child td{border-bottom:0}
 .dlist div{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
 .dlist .ok{border-color:#9fd1ad;background:color-mix(in srgb,#2f7d32 8%,var(--card))}
 .dlist .no{border-color:#f0b4ad;background:color-mix(in srgb,#c2402a 7%,var(--card))}
+.dlist .pend{border-color:#e8c67a;background:color-mix(in srgb,#d99a1c 9%,var(--card))}
 .dlist em{font-style:normal;font-size:20px;flex:none}
 .flist a{display:block;padding:6px 0;border-bottom:1px solid var(--line);color:var(--b);text-decoration:none;direction:ltr;text-align:start;font-size:14px;overflow-wrap:anywhere}
 .lk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -780,37 +781,45 @@ const anim=el=>{el.querySelectorAll('[data-w]').forEach(i=>{i.style.width='0';re
 const DEL=[['خطط الدروس','Lesson plans'],['الخطة الأسبوعية','Weekly plan'],['أوراق العمل','Worksheets'],['أوراق الطلبة الضعاف','Support worksheets'],['الاختبارات القصيرة','Quick quizzes'],['التغذية الراجعة','Feedback evidence'],['تحليل النتائج','Results analysis'],['التواصل مع الأهل','Parent contact'],['المبادرات','Initiatives']];
 const TK=[['ayman','Ayman AL-Tarawneh'],['samir','Samir Mohammed'],['ahmedk','Ahmed Abdelkader'],['ahmada','Ahmad Alommari'],['sakkaf','Mohammed Alsakkaf'],['hamdoni','Mohammad Hamdoni'],['raman','Raman Khatwal'],['medhat','Medhat Sayed'],['mina','Mina Fali Kirolos']];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pctOf=w=>w&&Array.isArray(w.v)&&w.v.length?Math.round(w.v.reduce((s,x)=>s+(+x||0),0)/w.v.length*100):null;
+/* v[i]: number = delivered share · null = not due · 'معفى' = excused · any other text = still open.
+   u[i] = units due (default 1), wt[i] = deliverable weight (default 1). An open week has no rate, never 0. */
+const EXEMPT='معفى';
+const isOpen=w=>!!w&&Array.isArray(w.v)&&w.v.some(x=>typeof x=='string'&&x!==EXEMPT);
+const pctOf=(w,wt)=>{if(!w||!Array.isArray(w.v)||isOpen(w))return null;let n=0,d=0;w.v.forEach((x,i)=>{if(typeof x!='number')return;const k=((wt&&wt[i])??1)*((w.u&&w.u[i])||1);n+=k*x;d+=k});return d?n/d*100:null};
+const pctTx=p=>p==null?'—':Math.round(p)+'%';
+const OPEN_ST=['n','قيد المراجعة','Under review'];
+const cellOf=v=>v==null?['','·']:v===EXEMPT?['','—']:typeof v=='string'?['pend','⏳']:v==1?['ok','✅']:v==0?['no','⭕']:['pend',Math.round(v*100)+'%'];
 const stOf=p=>p==null?['n','لا بيانات','No data']:p>=80?['g','ممتاز','Excellent']:p>=60?['y','جيد','Good']:['r','يحتاج متابعة','Needs follow-up'];
-const ring=(p,size=72,col)=>{const r=30,c=2*Math.PI*r,v=p??0,cl=col||(p==null?'#cfaeb5':p>=80?'#2f7d32':p>=60?'#b8640c':'#c2402a');return `<svg viewBox="0 0 76 76" aria-hidden="true" style="width:${size}px;height:${size}px"><circle cx="38" cy="38" r="${r}" fill="none" style="stroke:var(--soft)" stroke-width="8"/><circle cx="38" cy="38" r="${r}" fill="none" stroke="${cl}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(c*v/100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 38 38)"/><text x="38" y="43" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="16" fill="currentColor">${p==null?'—':p+'%'}</text></svg>`};
+const ring=(p,size=72,col)=>{const r=30,c=2*Math.PI*r,v=p??0,cl=col||(p==null?'#cfaeb5':p>=80?'#2f7d32':p>=60?'#b8640c':'#c2402a');return `<svg viewBox="0 0 76 76" aria-hidden="true" style="width:${size}px;height:${size}px"><circle cx="38" cy="38" r="${r}" fill="none" style="stroke:var(--soft)" stroke-width="8"/><circle cx="38" cy="38" r="${r}" fill="none" stroke="${cl}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(c*v/100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 38 38)"/><text x="38" y="43" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="16" fill="currentColor">${pctTx(p)}</text></svg>`};
 const lastW=d=>d&&Array.isArray(d.weeks)&&d.weeks.length?d.weeks[d.weeks.length-1]:null;
 const fmtW=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));return m?`${+m[3]}/${+m[2]}`:esc(s)};
 const pg=()=>document.getElementById('pg');
 let PG={loaded:false};
-function teacherDetail(d,mine){const w=lastW(d),p=pctOf(w),st=stOf(p),hist=(d&&d.weeks||[]).slice(-12);
+function teacherDetail(d,mine){const w=lastW(d),wt=d&&d.wt,p=pctOf(w,wt),st=isOpen(w)?OPEN_ST:stOf(p),hist=(d&&d.weeks||[]).slice(-12);
  const files=(w&&Array.isArray(w.files)?w.files:[]).filter(f=>/^https:\/\//.test(f.u||'')).slice(0,20);
  return `<div class="dash"><div class="card" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${ring(p,140)}<div><h3 style="direction:ltr;text-align:start">${esc(d&&d.name)}</h3><span class="st ${st[0]}">${B(st[1],st[2])}</span><p class="note">${w?B('أسبوع '+fmtW(w.w),'Week of '+fmtW(w.w)):B('لم يُرصد أي أسبوع بعد.','No week recorded yet.')}</p>${w&&w.notes?`<p style="margin-top:6px">${esc(w.notes)}</p>`:''}</div></div>
- <div class="card"><h3>${B2('الإنجاز عبر الأسابيع','Completion over the weeks')}</h3>${hist.length?`<div class="trend">${hist.map(x=>{const q=pctOf(x)??0;return `<div><b>${q}%</b><i style="height:${Math.max(q,3)}%"></i><small>${fmtW(x.w)}</small></div>`}).join('')}</div>`:`<p class="note">${B('يظهر الرسم بعد أول رصد.','The chart appears after the first check.')}</p>`}</div></div>
+ <div class="card"><h3>${B2('الإنجاز عبر الأسابيع','Completion over the weeks')}</h3>${hist.length?`<div class="trend">${hist.map(x=>{const q=pctOf(x,wt);return `<div><b>${isOpen(x)?'⏳':pctTx(q)}</b><i style="height:${q==null?0:Math.max(q,3)}%"></i><small>${fmtW(x.w)}</small></div>`}).join('')}</div>`:`<p class="note">${B('يظهر الرسم بعد أول رصد.','The chart appears after the first check.')}</p>`}</div></div>
  <h3 class="h3x">${B2('تسليمات هذا الأسبوع','This week’s deliverables')}</h3>
- <div class="dlist">${DEL.map((x,i)=>{const v=w&&w.v?w.v[i]:null;return `<div class="${v==1?'ok':v==0?'no':''}"><em>${v==1?'✅':v==0?'⭕':'·'}</em><span>${B(x[0],x[1])}</span></div>`}).join('')}</div>
+ <div class="dlist">${DEL.map((x,i)=>{const v=cellOf(w&&w.v?w.v[i]:null);return `<div class="${v[0]}"><em>${v[1]}</em><span>${B(x[0],x[1])}</span></div>`}).join('')}</div>
  ${files.length?`<h3 class="h3x">${B2('الأدلة المرصودة','Evidence found')}</h3><div class="card flist">${files.map(f=>`<a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.n||f.u)}</a>`).join('')}</div>`:''}
  ${mine?`<p class="note">${B('هذه الصفحة تعرض بياناتك فقط، ولا يراها إلا أنت ورئيس القسم ومساعده.','This view shows only your own data; only you and the department leads can see it.')}</p>`:''}`}
-function adminView(docs,demo){const rows=TK.map(([k,n])=>{const d=docs[k]||{name:n,weeks:[]};return {k,d,p:pctOf(lastW(d)),w:lastW(d)}});
- const known=rows.filter(r=>r.p!=null),avg=known.length?Math.round(known.reduce((s,r)=>s+r.p,0)/known.length):null;
+function adminView(docs,demo){const rows=TK.map(([k,n])=>{const d=docs[k]||{name:n,weeks:[]};const w=lastW(d);return {k,d,p:pctOf(w,d.wt),w,open:isOpen(w)}});
+ const stR=r=>r.open?OPEN_ST:stOf(r.p);
+ const known=rows.filter(r=>r.p!=null),avg=known.length?known.reduce((s,r)=>s+r.p,0)/known.length:null,nOpen=rows.filter(r=>r.open).length;
  const weeks=[...new Set(rows.flatMap(r=>(r.d.weeks||[]).map(x=>x.w)))].sort().slice(-12);
- const wk=weeks.map(w=>{const ps=rows.map(r=>pctOf((r.d.weeks||[]).find(x=>x.w==w))).filter(x=>x!=null);return [w,ps.length?Math.round(ps.reduce((a,b)=>a+b,0)/ps.length):0]});
+ const wk=weeks.map(w=>{const ps=rows.map(r=>pctOf((r.d.weeks||[]).find(x=>x.w==w),r.d.wt)).filter(x=>x!=null);return [w,ps.length?ps.reduce((a,b)=>a+b,0)/ps.length:null]});
  const sorted=[...rows].sort((a,b)=>(b.p??-1)-(a.p??-1));
  const cnt=c=>known.filter(r=>stOf(r.p)[0]==c).length;
  return `${demo?`<span class="demo">${B('معاينة ببيانات تجريبية — لا تُحفظ','Preview with sample data — not saved')}</span>`:''}
- <div class="pgk"><div class="hl"><b>${avg==null?'—':avg+'%'}</b><span>${B('إنجاز القسم آخر أسبوع','Department, last week')}</span></div><div><b style="color:#2f7d32">${cnt('g')}</b><span>${B('ممتاز (80% فأكثر)','Excellent (80%+)')}</span></div><div><b style="color:#b8640c">${cnt('y')}</b><span>${B('جيد (60–79%)','Good (60–79%)')}</span></div><div><b style="color:#c2402a">${cnt('r')}</b><span>${B('يحتاج متابعة','Needs follow-up')}</span></div></div>
- <div class="rg2" id="tg">${sorted.map(r=>{const st=stOf(r.p);return `<button class="tr2" type="button" data-k="${r.k}">${ring(r.p)}<span><b>${esc(r.d.name)}</b><span class="st ${st[0]}">${B(st[1],st[2])}</span></span></button>`}).join('')}</div>
+ <div class="pgk"><div class="hl"><b>${pctTx(avg)}</b><span>${B('إنجاز القسم آخر أسبوع','Department, last week')}${nOpen?B(` · ${nOpen} قيد المراجعة`,` · ${nOpen} under review`):''}</span></div><div><b style="color:#2f7d32">${cnt('g')}</b><span>${B('ممتاز (80% فأكثر)','Excellent (80%+)')}</span></div><div><b style="color:#b8640c">${cnt('y')}</b><span>${B('جيد (60–79%)','Good (60–79%)')}</span></div><div><b style="color:#c2402a">${cnt('r')}</b><span>${B('يحتاج متابعة','Needs follow-up')}</span></div></div>
+ <div class="rg2" id="tg">${sorted.map(r=>{const st=stR(r);return `<button class="tr2" type="button" data-k="${r.k}">${ring(r.p)}<span><b>${esc(r.d.name)}</b><span class="st ${st[0]}">${B(st[1],st[2])}</span></span></button>`}).join('')}</div>
  <div id="tdet"></div>
  <h3 class="h3x">${B2('خريطة التسليمات — آخر أسبوع','Deliverables heatmap — last week')}</h3>
- <div class="scroll" style="padding:10px"><div class="hm"><div><span></span>${DEL.map(x=>`<span class="h">${B(x[0],x[1])}</span>`).join('')}<span class="h">%</span></div>${sorted.map(r=>`<div><span class="nm">${esc(r.d.name)}</span>${DEL.map((x,i)=>{const v=r.w&&r.w.v?r.w.v[i]:null;return `<i class="${v==1?'y1':v==0?'y0':'yx'}">${v==1?'✓':v==0?'✗':'·'}</i>`}).join('')}<span class="pc">${r.p==null?'—':r.p+'%'}</span></div>`).join('')}</div></div>
+ <div class="scroll" style="padding:10px"><div class="hm"><div><span></span>${DEL.map(x=>`<span class="h">${B(x[0],x[1])}</span>`).join('')}<span class="h">%</span></div>${sorted.map(r=>`<div><span class="nm">${esc(r.d.name)}</span>${DEL.map((x,i)=>{const v=r.w&&r.w.v?r.w.v[i]:null,c=cellOf(v);return `<i class="${v===1?'y1':v===0?'y0':c[0]=='pend'?'yp':'yx'}">${v===1?'✓':v===0?'✗':c[1]}</i>`}).join('')}<span class="pc">${r.open?'⏳':pctTx(r.p)}</span></div>`).join('')}</div></div>
  <h3 class="h3x">${B2('إنجاز القسم عبر الأسابيع','Department completion over the weeks')}</h3>
- <div class="card">${wk.length?`<div class="trend">${wk.map(([w,v])=>`<div><b>${v}%</b><i style="height:${Math.max(v,3)}%"></i><small>${fmtW(w)}</small></div>`).join('')}</div>`:`<p class="note">${B('يظهر الرسم بعد أول رصد أسبوعي.','The chart appears after the first weekly check.')}</p>`}</div>
+ <div class="card">${wk.length?`<div class="trend">${wk.map(([w,v])=>`<div><b>${pctTx(v)}</b><i style="height:${v==null?0:Math.max(v,3)}%"></i><small>${fmtW(w)}</small></div>`).join('')}</div>`:`<p class="note">${B('يظهر الرسم بعد أول رصد أسبوعي.','The chart appears after the first weekly check.')}</p>`}</div>
  <h3 class="h3x">${B2('من يحتاج متابعة','Who needs follow-up')}</h3>
- <div class="grid">${sorted.filter(r=>r.p!=null&&r.p<80).map(r=>`<div class="card"><h3 style="direction:ltr;text-align:start">${esc(r.d.name)} · ${r.p}%</h3><p>${B('الناقص: ','Missing: ')}${DEL.filter((x,i)=>r.w.v[i]==0).map(x=>B(x[0],x[1])).join('، ')}</p></div>`).join('')||`<p class="note">${B('لا أحد حالياً.','Nobody right now.')}</p>`}</div>`}
+ <div class="grid">${sorted.filter(r=>r.p!=null&&r.p<80).map(r=>`<div class="card"><h3 style="direction:ltr;text-align:start">${esc(r.d.name)} · ${pctTx(r.p)}</h3><p>${B('الناقص: ','Missing: ')}${DEL.filter((x,i)=>typeof r.w.v[i]=='number'&&r.w.v[i]<1).map(x=>B(x[0],x[1])).join('، ')}</p></div>`).join('')||`<p class="note">${B('لا أحد حالياً.','Nobody right now.')}</p>`}</div>`}
 function wireAdmin(docs){const tg=document.getElementById('tg');if(!tg)return;tg.addEventListener('click',e=>{const b=e.target.closest('.tr2');if(!b)return;tg.querySelectorAll('.tr2').forEach(x=>x.classList.toggle('sel',x===b));const d=docs[b.dataset.k]||{name:TK.find(t=>t[0]==b.dataset.k)[1],weeks:[]};const el=document.getElementById('tdet');el.innerHTML=`<div class="card" style="margin-top:14px">${teacherDetail(d,false)}</div>`;el.scrollIntoView({behavior:'smooth',block:'nearest'})})}
 /* ===== ministry KPIs (مؤشرات الأداء) ===== */
 const KPIDOM={1:['المنهج والمصادر','Curriculum and Resources'],2:['التخطيط','Planning'],3:['التقييم','Assessment'],4:['تقدّم الطلاب وتحليل البيانات','Students Progression & Data Analysis'],5:['أساليب التدريس','Teaching Pedagogy'],6:['البيئة الصفية (رفاه الطلاب)','Classroom Environment (Wellbeing)'],8:['النمو المهني','Professional Growth'],9:['خطة عمل القسم','Department Action Plan']};
